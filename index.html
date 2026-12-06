@@ -362,7 +362,7 @@
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       border: 1px solid var(--border);
-      width: 245px;
+      width: 255px;
       overflow: hidden;
     }
     .legend-toggle {
@@ -715,7 +715,7 @@
       </fieldset>
 
       <div class="playback">
-        <time id="clock">07:42:00</time>
+        <time id="clock">07:43:00</time>
         <button id="play" class="play">
           <svg id="play-icon" viewBox="0 0 20 20"><path d="M5 4h4v12H5zm6 0h4v12h-4z"></path></svg>
           <span id="play-label">暫停</span>
@@ -732,14 +732,14 @@
     </div>
 
     <div class="timeline">
-      <input type="range" id="timeline" min="0" max="86400" step="1" value="27720">
+      <input type="range" id="timeline" min="0" max="86400" step="1" value="27780">
       <div class="ticks">
         <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
       </div>
     </div>
 
     <div class="notice">
-      <span class="notice-badge"><i></i>115-1 學期時刻表模擬 · 濟慈路／介仁街／建國路二段實路路徑</span>
+      <span class="notice-badge"><i></i>115-1 學期時刻表模擬 · 達固湖灣大路（德興運動場）／濟慈路／介仁街／建國路二段實路路徑</span>
       <span class="notice-copy">依慈大總務處事務組公告排程模擬，點選地圖站點可查看該站完整發車時刻。</span>
       <span class="demo-badge">3 校區 · 7 站點 · 9 班次</span>
     </div>
@@ -780,7 +780,7 @@
           <span class="legend-route"><i style="background: #00996b;"></i><span>通識交通車 (A) · 和敬/林蔭</span></span>
           <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 警衛室</span></span>
         </div>
-        <div class="trace-key"><span><i class="route-line"></i>實體道路（經濟慈路、介仁街、建國路二段）</span></div>
+        <div class="trace-key"><span><i class="route-line"></i>實體道路（經德興運動場、達固湖灣大路、濟慈路、介仁街、建國路二段）</span></div>
         <p class="legend-note">點選地圖上的<strong>車輛</strong>可聚焦該班路線；點選<strong>圓形站點</strong>可開啟站牌時刻表。</p>
       </div>
       <div id="trace-focus" hidden>
@@ -835,7 +835,7 @@
   </ul>
   <div class="dialog-callout">實際發車與候車請依總務處事務組最新公告與現場站牌標示為準，建議提前 5 分鐘至指定地點候車。</div>
   <h3>行駛路線說明</h3>
-  <p>中央校區往返介仁校區沿中央路三段、莊敬路、<strong>濟慈路</strong>及<strong>介仁街</strong>行駛；介仁校區往返建國校區沿<strong>介仁街</strong>直行至<strong>建國路二段（花22）</strong>路口轉彎抵達建國校區。</p>
+  <p>中央校區往返介仁校區沿中央路三段、中山路一段、<strong>達固湖灣大路（經德興運動場與花蓮體育高中）</strong>、<strong>濟慈路</strong>及<strong>介仁街</strong>行駛；介仁校區往返建國校區沿<strong>介仁街</strong>直行至<strong>建國路二段（花22）</strong>路口轉彎抵達建國校區。</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -888,41 +888,50 @@
     G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", desc: "建國校區智慧樓穿堂前（0820S、1510S校車停靠）", coords: [23.9966, 121.5641] }
   };
 
-  // 3. 依圖資像素精準校準之實體道路中心線（作為初始與離線底圖路徑）
-  // 路線 A：中央校區 (M1) <-> 介仁校區 (J1)：中央路三段 -> 莊敬路 -> 濟慈路 -> 介仁街
+  // 3. 依內政部國土測繪圖資像素精準校準之實體道路中心線
+  // 路線 A：中央校區 (M1) <-> 介仁校區 (J1)：中央路三段 -> 中山路一段 -> 達固湖灣大路（德興運動場/花蓮體育高中）-> 濟慈路 -> 介仁街
   var ROAD_M_J = [
-    [23.99310, 121.59130], // 中央校區校門口 (M1)
-    [23.99295, 121.59160], // 駛出至中央路三段路面
-    [23.99450, 121.59255], // 沿中央路三段往東北
-    [23.99620, 121.59355], // 經過慈濟醫院前
-    [23.99775, 121.59445], // 中央路三段 / 中山路一段路口
-    [23.99935, 121.59540], // 沿中央路三段續往東北至莊敬路口
-    [24.00085, 121.59625], // 中央路三段 / 莊敬路路口
-    [24.00145, 121.59410], // 左轉進入莊敬路往西北
-    [24.00205, 121.59165], // 莊敬路中段
-    [24.00265, 121.58920], // 莊敬路 / 濟慈路路口
-    [24.00255, 121.58650], // 沿濟慈路往西
-    [24.00240, 121.58350], // 濟慈路（美崙溪南岸防汛/聯絡道路段）
-    [24.00215, 121.58050], // 濟慈路往西南彎道
-    [24.00175, 121.57780], // 濟慈路接近介仁街北端
-    [24.00120, 121.57540], // 濟慈路 / 介仁街北側路口
-    [24.00055, 121.57335], // 左轉進入介仁街往南（慈濟大學人社院北側）
-    [23.99915, 121.57355], // 沿介仁街往南經過人社院東側
-    [23.99770, 121.57370]  // 抵達介仁校區正門合心樓警衛室 (J1)
+    [23.99311, 121.59129], // 中央校區校門口 (M1)
+    [23.99295, 121.59157], // 中央路三段路面
+    [23.99408, 121.59260], // 中央路三段（慈濟醫院前）
+    [23.99526, 121.59370], // 中央路三段（靜思堂前）
+    [23.99641, 121.59475], // 中央路三段 / 中山路一段路口
+    [23.99759, 121.59357], // 左轉中山路一段往西北
+    [23.99890, 121.59228], // 中山路一段（四維高中旁）
+    [24.00044, 121.59078], // 中山路一段中段
+    [24.00190, 121.58939], // 中山路一段接近達固湖灣大路
+    [24.00239, 121.58896], // 中山路一段 / 達固湖灣大路路口（德興運動場西側）
+    [24.00194, 121.58724], // 左轉達固湖灣大路往西（經過德興運動場南側）
+    [24.00146, 121.58553], // 達固湖灣大路（花蓮體育高中南側）
+    [24.00107, 121.58392], // 達固湖灣大路
+    [24.00075, 121.58274], // 達固湖灣大路轉彎處
+    [24.00107, 121.58188], // 達固湖灣大路往西北
+    [24.00146, 121.58070], // 達固湖灣大路
+    [24.00206, 121.57899], // 達固湖灣大路
+    [24.00273, 121.57706], // 達固湖灣大路接近濟慈路
+    [24.00308, 121.57588], // 達固湖灣大路 / 濟慈路路口
+    [24.00259, 121.57481], // 左轉濟慈路往西南
+    [24.00219, 121.57395], // 濟慈路
+    [24.00198, 121.57345], // 濟慈路 / 介仁街北端路口
+    [24.00091, 121.57367], // 左轉介仁街往南
+    [23.99983, 121.57384], // 介仁街（慈濟大學人社院與慈大附中之間）
+    [23.99874, 121.57388], // 介仁街
+    [23.99769, 121.57373]  // 抵達介仁校區合心樓警衛室 (J1)
   ];
 
   // 路線 B：介仁校區 (J1) <-> 建國校區 (G1)：介仁街直線往南 -> 建國路二段（花22）直線往西北
   var ROAD_J_G = [
-    [23.99770, 121.57370], // 介仁校區正門 (J1)
-    [23.99690, 121.57390], // 沿介仁街往南（經過介林九街口）
-    [23.99585, 121.57412], // 介仁街中段（碧雲莊西側）
-    [23.99480, 121.57432], // 介仁街南段
-    [23.99377, 121.57448], // 介仁街與建國路二段十字路口（精準對齊圖面路口）
-    [23.99414, 121.57295], // 右轉進入建國路二段（花22）往西北（經過介義街口）
-    [23.99450, 121.57115], // 建國路二段（經過介林四街/介林六街口）
-    [23.99475, 121.56920], // 建國路二段（經過建成街口）
-    [23.99515, 121.56690], // 建國路二段（太昌國小北側、花蓮縣游泳池前）
-    [23.99550, 121.56460], // 建國路二段建國校區正門前路面
+    [23.99769, 121.57373], // 介仁校區正門 (J1)
+    [23.99696, 121.57363], // 沿介仁街往南（經過介林九街口）
+    [23.99597, 121.57341], // 介仁街中段
+    [23.99489, 121.57315], // 介仁街南段
+    [23.99384, 121.57294], // 介仁街與建國路二段（花22）十字路口
+    [23.99414, 121.57170], // 右轉建國路二段（花22）往西北（經過介義街口）
+    [23.99451, 121.57020], // 建國路二段（經過介林四街口）
+    [23.99489, 121.56870], // 建國路二段（經過建成街口）
+    [23.99526, 121.56719], // 建國路二段（花蓮縣游泳池前）
+    [23.99560, 121.56580], // 建國路二段（太昌國小北側）
+    [23.99587, 121.56460], // 建國路二段建國校區正門前路面
     [23.99560, 121.56460]  // 駛入建國校區校門 (G1)
   ];
 
@@ -930,19 +939,19 @@
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
-      if (code === "M1") return [[23.99310, 121.59130]];
+      if (code === "M1") return [[23.99311, 121.59129]];
       if (code === "M2") {
         return isExit
-          ? [[23.99420, 121.58970], [23.99365, 121.59055], [23.99310, 121.59130]]
-          : [[23.99310, 121.59130], [23.99365, 121.59055], [23.99420, 121.58970]];
+          ? [[23.99420, 121.58970], [23.99365, 121.59050], [23.99311, 121.59129]]
+          : [[23.99311, 121.59129], [23.99365, 121.59050], [23.99420, 121.58970]];
       }
     }
     if (campus === "J") {
-      if (code === "J1") return [[23.99770, 121.57370]];
+      if (code === "J1") return [[23.99769, 121.57373]];
       if (code === "J2") {
         return isExit
-          ? [[23.99830, 121.57290], [23.99800, 121.57335], [23.99770, 121.57370]]
-          : [[23.99770, 121.57370], [23.99800, 121.57335], [23.99830, 121.57290]];
+          ? [[23.99830, 121.57290], [23.99800, 121.57332], [23.99769, 121.57373]]
+          : [[23.99769, 121.57373], [23.99800, 121.57332], [23.99830, 121.57290]];
       }
     }
     if (campus === "G") {
@@ -961,60 +970,12 @@
     return [STATIONS[code].coords];
   }
 
-  // OSRM 實體路網自動吸附快取（載入後自動向公開路網 API 取得高精度真實道路幾何，確保 100% 貼齊路面）
   var snappedTrunkCache = {
     "M_J": ROAD_M_J,
     "J_M": ROAD_M_J.slice().reverse(),
     "J_G": ROAD_J_G,
     "G_J": ROAD_J_G.slice().reverse()
   };
-
-  function fetchOSRMRoadGeometry(key, waypoints) {
-    var coordStr = waypoints.map(function(pt) { return pt[1] + "," + pt[0]; }).join(";");
-    var url = "https://router.project-osrm.org/route/v1/driving/" + coordStr + "?overview=full&geometries=geojson";
-    fetch(url)
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
-          var latLngs = data.routes[0].geometry.coordinates.map(function(c) {
-            return [c[1], c[0]];
-          });
-          if (latLngs.length > 5) {
-            snappedTrunkCache[key] = latLngs;
-            renderFrame();
-          }
-        }
-      })
-      .catch(function() {
-        // 離線或連線逾時時，維持使用像素校準的 ROAD_M_J / ROAD_J_G
-      });
-  }
-
-  // 啟動時自動向 OSRM 請求經由濟慈路與建國路二段的真實道路折線
-  fetchOSRMRoadGeometry("M_J", [
-    [23.99310, 121.59130], // M1 中央校門
-    [23.99775, 121.59445], // 中央路三段
-    [24.00255, 121.58650], // 濟慈路東段
-    [24.00175, 121.57780], // 濟慈路西段
-    [23.99770, 121.57370]  // J1 介仁校門
-  ]);
-  fetchOSRMRoadGeometry("J_M", [
-    [23.99770, 121.57370], // J1 介仁校門
-    [24.00175, 121.57780], // 濟慈路西段
-    [24.00255, 121.58650], // 濟慈路東段
-    [23.99775, 121.59445], // 中央路三段
-    [23.99310, 121.59130]  // M1 中央校門
-  ]);
-  fetchOSRMRoadGeometry("J_G", [
-    [23.99770, 121.57370], // J1 介仁校門
-    [23.99377, 121.57448], // 介仁街 / 建國路二段路口
-    [23.99550, 121.56460]  // G1 建國校門
-  ]);
-  fetchOSRMRoadGeometry("G_J", [
-    [23.99550, 121.56460], // G1 建國校門
-    [23.99377, 121.57448], // 建國路二段 / 介仁街路口
-    [23.99770, 121.57370]  // J1 介仁校門
-  ]);
 
   function buildFullSegmentPath(fromCode, toCode) {
     var c1 = fromCode.charAt(0);
@@ -1142,7 +1103,7 @@
   var INITIAL_ZOOM = 15;
 
   var selectedDay = 1;
-  var simTime = 7 * 3600 + 43 * 60; // 預設 07:43:00，首班車正行駛在濟慈路上
+  var simTime = 7 * 3600 + 43 * 60; // 預設 07:43:00，首班車正經過德興運動場／達固湖灣大路
   var isPlaying = true;
   var speed = 60;
   var focusedTripId = null;
@@ -1168,6 +1129,23 @@
       dashArray: "4, 4"
     }).addTo(map).bindTooltip(c.name, { permanent: false, direction: "center" });
   });
+
+  // 常駐顯示接駁車完整路廊底線（中央路三段/中山路一段/達固湖灣大路/濟慈路/介仁街/建國路二段）
+  var baseCorridorLayers = [];
+  function drawBaseCorridor() {
+    baseCorridorLayers.forEach(function(l) { map.removeLayer(l); });
+    baseCorridorLayers = [];
+    [snappedTrunkCache["M_J"], snappedTrunkCache["J_G"]].forEach(function(pts) {
+      var line = L.polyline(pts, {
+        color: "#166b63",
+        weight: 3,
+        opacity: 0.28,
+        dashArray: "6, 6"
+      }).addTo(map);
+      baseCorridorLayers.push(line);
+    });
+  }
+  drawBaseCorridor();
 
   // Draw Station Markers
   Object.keys(STATIONS).forEach(function(code) {
@@ -1319,7 +1297,7 @@
           var poly = L.polyline(routePts, {
             color: trip.color,
             weight: focusedTripId === trip.id ? 5 : 4,
-            opacity: focusedTripId === trip.id ? 0.92 : 0.65,
+            opacity: focusedTripId === trip.id ? 0.92 : 0.72,
             lineJoin: "round"
           }).addTo(map);
           activePolylines.push(poly);
@@ -1587,4 +1565,3 @@
 </script>
 </body>
 </html>
-```[cite: 9]
