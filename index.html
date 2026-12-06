@@ -362,7 +362,7 @@
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       border: 1px solid var(--border);
-      width: 255px;
+      width: 265px;
       overflow: hidden;
     }
     .legend-toggle {
@@ -465,7 +465,7 @@
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.16);
       border: 1px solid var(--border);
-      width: 300px;
+      width: 315px;
       max-height: calc(100% - 90px);
       overflow-y: auto;
       padding: 14px;
@@ -528,15 +528,30 @@
     }
     .station-time-list li {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 2px;
       background: var(--bg);
       padding: 6px 8px;
       border-radius: 6px;
       font-size: 0.82rem;
+      transition: background 0.15s;
+    }
+    .station-time-list li:hover {
+      background: var(--green-light);
     }
     .station-time-list li.passed {
       opacity: 0.55;
+    }
+    .trip-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .trip-seq {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: monospace;
     }
     .trip-badge {
       font-weight: 700;
@@ -647,7 +662,7 @@
       border: none;
       border-radius: 14px;
       padding: 20px;
-      max-width: 520px;
+      max-width: 540px;
       width: 90%;
       box-shadow: 0 12px 32px rgba(0,0,0,0.25);
       margin: auto;
@@ -700,7 +715,7 @@
         </span>
         <div>
           <h1>慈大接駁車<span class="version">TCU · 115-1</span></h1>
-          <p>讓三校區的接駁車，在地圖上流動。</p>
+          <p>依官方時刻表規劃三校區接駁車行駛路線。</p>
         </div>
       </div>
 
@@ -715,7 +730,7 @@
       </fieldset>
 
       <div class="playback">
-        <time id="clock">09:54:00</time>
+        <time id="clock">07:42:00</time>
         <button id="play" class="play">
           <svg id="play-icon" viewBox="0 0 20 20"><path d="M5 4h4v12H5zm6 0h4v12h-4z"></path></svg>
           <span id="play-label">暫停</span>
@@ -732,7 +747,7 @@
     </div>
 
     <div class="timeline">
-      <input type="range" id="timeline" min="0" max="86400" step="1" value="35640">
+      <input type="range" id="timeline" min="0" max="86400" step="1" value="27720">
       <div class="ticks">
         <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
       </div>
@@ -740,7 +755,7 @@
 
     <div class="notice">
       <span class="notice-badge"><i></i><span id="routing-status">正在同步真實道路路網...</span></span>
-      <span class="notice-copy">依慈大總務處事務組公告排程模擬，點選地圖站點可查看該站完整發車時刻。</span>
+      <span class="notice-copy">依慈大總務處事務組 115-1 公告時刻表規劃各班次路線與停靠點。</span>
       <span class="demo-badge">3 校區 · 7 站點 · 9 班次</span>
     </div>
   </header>
@@ -776,12 +791,12 @@
       </button>
       <div id="legend-content" class="legend-content">
         <div id="legend-items">
-          <span class="legend-route"><i style="background: #104a8e;"></i><span>校車 (S) · 校門口/智慧樓</span></span>
-          <span class="legend-route"><i style="background: #00996b;"></i><span>通識交通車 (A) · 和敬/林蔭</span></span>
-          <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 警衛室</span></span>
+          <span class="legend-route"><i style="background: #104a8e;"></i><span>校車 (S) · 0710S / 0820S / 1510S</span></span>
+          <span class="legend-route"><i style="background: #00996b;"></i><span>通識車 (A) · 0910A~1710A</span></span>
+          <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 2110T</span></span>
         </div>
-        <div class="trace-key"><span><i class="route-line"></i>實體道路自動貼合（中山路一段、濟慈路、介仁街、建國路二段）</span></div>
-        <p class="legend-note">點選地圖上的<strong>車輛</strong>可聚焦該班路線；點選<strong>圓形站點</strong>可開啟站牌時刻表。</p>
+        <div class="trace-key"><span><i class="route-line"></i>依時刻表停靠站動態銜接校內車道與主幹道</span></div>
+        <p class="legend-note">點選地圖上的<strong>車輛</strong>可聚焦該班路線；點選<strong>圓形站點</strong>可查看完整停靠時刻與路線順序。</p>
       </div>
       <div id="trace-focus" hidden>
         <span id="trace-focus-text"></span>
@@ -805,7 +820,7 @@
         <summary id="station-all-summary">所選星期全部時刻</summary>
         <ol id="station-all-list" class="station-time-list"></ol>
       </details>
-      <p class="station-footnote">依慈濟大學總務處 115-1 學期三校區交通車時刻表建置。點擊列表時間可直接跳轉模擬。</p>
+      <p class="station-footnote">依慈濟大學總務處 115-1 學期三校區交通車時刻表建置。點擊班次可直接跳轉並聚焦路線。</p>
     </aside>
 
     <div class="map-caption">
@@ -815,27 +830,28 @@
   </section>
 
   <footer>
-    <span>慈濟大學三校區交通車模擬系統 · 參考 P140 架構製作</span>
-    <span>資料來源：慈濟大學總務處事務組 (115-1 學期排程)</span>
+    <span>慈濟大學三校區交通車模擬系統 · 115-1 學期時刻表版</span>
+    <span>資料來源：慈濟大學總務處事務組</span>
   </footer>
 </main>
 
 <dialog id="about">
   <div class="dialog-heading">
-    <span class="eyebrow">TCU SHUTTLE · 115-1 學期模擬</span>
+    <span class="eyebrow">TCU SHUTTLE · 115-1 學期時刻表</span>
     <button id="close-info" aria-label="關閉說明">×</button>
   </div>
-  <h2>看見排程，讓三校區接駁一目了然。</h2>
-  <p>本系統依據慈濟大學總務處事務組公告之 115 學年度第 1 學期三校區交通車時刻表製作，整合中央校區、介仁校區與建國校區共 7 個候車站點與 9 個固定班次。</p>
+  <h2>依官方時刻表規劃的三校區行車路線</h2>
+  <p>系統嚴格依照慈濟大學總務處事務組公告之 115 學年度第 1 學期三校區交通車時刻表建置各班次停靠順序與行駛路徑：</p>
   <ul>
-    <li><strong>校車 (S)</strong>：0710S、0820S、1510S（週一至週五行駛）。</li>
-    <li><strong>通識交通車 (A)</strong>：0910A、1210A、1310A、1710A（週一至週五）；1521A（僅週一至週四）。</li>
-    <li><strong>夜間計程車 (T)</strong>：2110T（僅週一至週四行駛）。</li>
+    <li><strong>0710S 校車（週一至週五）</strong>：07:40 M2和敬樓 → 07:50 J2立心樓 → 07:55 G2林蔭大道 → 08:00 J1合心樓 → 08:10 M1校門口。</li>
+    <li><strong>0820S 校車（週一至週五）</strong>：08:20 G3智慧樓 → 08:25 J1合心樓 → 08:35 M1校門口 → 08:45 J1合心樓 → 08:50 G3智慧樓。</li>
+    <li><strong>0910A / 1210A / 1310A / 1710A 通識交通車（週一至週五）</strong>：M2和敬樓 ↔ J2立心樓 ↔ G2林蔭大道往返。</li>
+    <li><strong>1510S 校車（週一至週五）</strong>：15:25 M2和敬樓 → 15:35 J2立心樓 → 15:50 G3智慧樓 → 16:00 J1合心樓 → 16:10 M1校門口。</li>
+    <li><strong>1521A 通識交通車（僅週一至週四）</strong>：15:25 G2林蔭大道 → 15:30 J2立心樓 → 15:40 M2和敬樓（單程）。</li>
+    <li><strong>2110T 夜間計程車（僅週一至週四）</strong>：21:40 M1校門口 → 21:50 J1合心樓 → 21:55 G1第一警衛室 → 22:00 J1合心樓 → 22:10 M1校門口。</li>
     <li><strong>週末停駛</strong>：週六、週日與國定假日全數停駛。</li>
   </ul>
   <div class="dialog-callout">實際發車與候車請依總務處事務組最新公告與現場站牌標示為準，建議提前 5 分鐘至指定地點候車。</div>
-  <h3>行駛路線說明</h3>
-  <p>系統透過道路路網自動貼合演算法，讓車輛沿<strong>中央路三段 → 中山路一段 → 濟慈路 → 介仁街 → 濟慈路 → 建國路二段（花22）</strong>的真實道路幾何曲率行駛。</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -877,15 +893,15 @@
     }
   ];
 
-  // 2. 7 個上下車站點
+  // 2. 7 個上下車站點（依 115-1 時刻表候車位置）
   var STATIONS = {
-    M1: { code: "M1", name: "校門口警衛室", campus: "中央校區", color: "#104a8e", desc: "中央路三段校門口警衛室旁（校車、夜間計程車停靠）", coords: [23.993109, 121.591301] },
-    M2: { code: "M2", name: "和敬樓", campus: "中央校區", color: "#104a8e", desc: "中央校區內和敬樓前廣場（通識交通車、部分校車停靠）", coords: [23.994200, 121.589700] },
-    J1: { code: "J1", name: "合心樓警衛室", campus: "介仁校區", color: "#bc6b1f", desc: "介仁街底大門合心樓警衛室（校車、夜間計程車停靠）", coords: [23.997525, 121.574015] },
-    J2: { code: "J2", name: "立心樓側門停車場", campus: "介仁校區", color: "#bc6b1f", desc: "介仁校區立心樓側門停車場（通識交通車、部分校車停靠）", coords: [23.998300, 121.573100] },
-    G1: { code: "G1", name: "第一警衛室", campus: "建國校區", color: "#00996b", desc: "建國路二段北側第一警衛室（夜間計程車停靠）", coords: [23.995821, 121.564373] },
-    G2: { code: "G2", name: "校門林蔭大道", campus: "建國校區", color: "#00996b", desc: "建國校區正門內林蔭大道（通識交通車、0710S校車停靠）", coords: [23.996320, 121.564170] },
-    G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", desc: "建國校區智慧樓穿堂前（0820S、1510S校車停靠）", coords: [23.996820, 121.563870] }
+    M1: { code: "M1", name: "校門口警衛室", campus: "中央校區", color: "#104a8e", desc: "中央路三段校門口警衛室旁（0710S/0820S/1510S 校車、2110T 夜間計程車停靠）", coords: [23.993109, 121.591301] },
+    M2: { code: "M2", name: "和敬樓", campus: "中央校區", color: "#104a8e", desc: "中央校區內和敬樓前廣場（通識交通車、0710S/1510S 校車起站）", coords: [23.994200, 121.589700] },
+    J1: { code: "J1", name: "合心樓警衛室", campus: "介仁校區", color: "#bc6b1f", desc: "介仁街底大門合心樓警衛室（0710S/0820S/1510S 校車、2110T 夜間計程車停靠）", coords: [23.997525, 121.574015] },
+    J2: { code: "J2", name: "立心樓側門停車場", campus: "介仁校區", color: "#bc6b1f", desc: "介仁校區立心樓側門停車場（通識交通車、0710S/1510S 校車去程停靠）", coords: [23.998300, 121.573100] },
+    G1: { code: "G1", name: "第一警衛室", campus: "建國校區", color: "#00996b", desc: "建國路二段北側第一警衛室（2110T 夜間計程車折返點）", coords: [23.995821, 121.564373] },
+    G2: { code: "G2", name: "校門林蔭大道", campus: "建國校區", color: "#00996b", desc: "建國校區正門內林蔭大道（通識交通車、0710S 校車折返點）", coords: [23.996320, 121.564170] },
+    G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", desc: "建國校區智慧樓穿堂前（0820S 校車起訖站、1510S 校車折返點）", coords: [23.996820, 121.563870] }
   };
 
   // 3. 本地道路中心線（作為 OSRM 離線時的備援）
@@ -911,11 +927,10 @@
     "G_J": FALLBACK_J_G.slice().reverse()
   };
 
-  // 還原原本 OSRM 路網服務，僅將你圈出的兩處端點控制點對齊路口
   function fetchRealRoadGeometry() {
     var waypointsMJ = [
       [23.993109, 121.591301],
-      [23.996363, 121.594346], // 修正 1：中央路三段 / 中山路一段十字路口中心
+      [23.996363, 121.594346],
       [24.002320, 121.589370],
       [24.007235, 121.586045],
       [24.004180, 121.579960],
@@ -927,8 +942,8 @@
       [23.997525, 121.574015],
       [24.001915, 121.573105],
       [23.999440, 121.566830],
-      [23.997272, 121.559738], // 修正 2：濟慈路 / 建國路二段 Y字路口中心
-      [23.995703, 121.564545], // 修正 2：沿建國路二段（花22）路面至建國校區大門前
+      [23.997272, 121.559738],
+      [23.995703, 121.564545],
       [23.995821, 121.564373]
     ];
 
@@ -957,7 +972,7 @@
           snappedTrunkCache["J_G"] = results[1];
           snappedTrunkCache["G_J"] = results[1].slice().reverse();
         }
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已自動貼合真實道路路網";
+        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已依班次時刻規劃真實道路路線";
         drawBaseCorridor();
         renderFrame();
       })
@@ -1020,7 +1035,7 @@
     return cleaned;
   }
 
-  // 4. 官方 115-1 學期班次時刻表
+  // 4. 官方 115-1 學期三校區交通車完整時刻表（精準對應各班停靠站與時間）
   var TRIPS = [
     {
       id: "0710S", type: "校車", category: "S", color: "#104a8e",
@@ -1127,7 +1142,7 @@
   var INITIAL_ZOOM = 15;
 
   var selectedDay = 1;
-  var simTime = 9 * 3600 + 54 * 60;
+  var simTime = 7 * 3600 + 42 * 60; // 預設 07:42 觀察首班車 0710S 發車行駛
   var isPlaying = true;
   var speed = 60;
   var focusedTripId = null;
@@ -1288,11 +1303,11 @@
         if (simTime < trip.stops[0].time) {
           pos = STATIONS[trip.stops[0].code].coords;
           isDwelling = true;
-          statusNote = "準備發車";
+          statusNote = "準備發車 (" + trip.stops[0].code + ")";
         } else if (simTime >= trip.stops[trip.stops.length - 1].time) {
           pos = STATIONS[trip.stops[trip.stops.length - 1].code].coords;
           isDwelling = true;
-          statusNote = "已抵達終點";
+          statusNote = "已抵達 " + trip.stops[trip.stops.length - 1].code;
         } else {
           for (var i = 0; i < trip.stops.length - 1; i++) {
             var s1 = trip.stops[i];
@@ -1307,7 +1322,7 @@
                 var prog = (simTime - s1.time - DWELL_SEC) / moveDur;
                 var segPts = buildFullSegmentPath(s1.code, s2.code);
                 pos = interpolatePath(segPts, prog);
-                statusNote = "往 " + s2.code;
+                statusNote = s1.code + " → " + s2.code;
               }
               break;
             }
@@ -1397,7 +1412,8 @@
     var box = document.getElementById("trace-focus");
     if (focusedTripId) {
       var t = TRIPS.find(function(x) { return x.id === focusedTripId; });
-      document.getElementById("trace-focus-text").textContent = "聚焦路線：" + t.id + " (" + t.type + ")";
+      var seq = t.stops.map(function(s) { return s.code; }).join("→");
+      document.getElementById("trace-focus-text").textContent = "聚焦：" + t.id + " (" + seq + ")";
       box.hidden = false;
     } else {
       box.hidden = true;
@@ -1435,6 +1451,7 @@
     var dayTrips = TRIPS.filter(function(t) { return t.days.indexOf(selectedDay) !== -1; });
     var arrivals = [];
     dayTrips.forEach(function(t) {
+      var seqStr = t.stops.map(function(x) { return x.code; }).join(" → ");
       t.stops.forEach(function(s, idx) {
         if (s.code === code) {
           var role = idx === 0 ? "起站發車" : (idx === t.stops.length - 1 ? "終點抵達" : "途經停靠");
@@ -1443,7 +1460,8 @@
             type: t.type,
             color: t.color,
             time: s.time,
-            role: role
+            role: role,
+            seq: seqStr
           });
         }
       });
@@ -1462,9 +1480,13 @@
       upcoming.forEach(function(a) {
         var li = document.createElement("li");
         li.style.cursor = "pointer";
-        li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> · ' + a.role + '</span><strong>' + formatTimeHM(a.time) + '</strong>';
+        li.innerHTML =
+          '<div class="trip-row-top"><span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> · ' + a.role + '</span><strong>' + formatTimeHM(a.time) + '</strong></div>' +
+          '<div class="trip-seq">路線：' + a.seq + '</div>';
         li.onclick = function() {
           simTime = a.time - 15;
+          focusedTripId = a.tripId;
+          updateFocusUI();
           renderFrame();
         };
         nextList.appendChild(li);
@@ -1478,9 +1500,13 @@
         var li = document.createElement("li");
         if (a.time < simTime - 30) li.className = "passed";
         li.style.cursor = "pointer";
-        li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> (' + a.type + ' · ' + a.role + ')</span><strong>' + formatTimeHM(a.time) + '</strong>';
+        li.innerHTML =
+          '<div class="trip-row-top"><span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> (' + a.type + ' · ' + a.role + ')</span><strong>' + formatTimeHM(a.time) + '</strong></div>' +
+          '<div class="trip-seq">路線：' + a.seq + '</div>';
         li.onclick = function() {
           simTime = a.time - 15;
+          focusedTripId = a.tripId;
+          updateFocusUI();
           renderFrame();
         };
         allList.appendChild(li);
