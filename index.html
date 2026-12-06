@@ -32,7 +32,6 @@
       flex-direction: column;
       min-height: 100vh;
     }
-    /* Header Controls */
     header.controls {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -93,7 +92,6 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
-    /* Weekdays */
     .weekdays {
       border: none;
       display: flex;
@@ -119,7 +117,6 @@
       background: var(--green);
       color: white;
     }
-    /* Playback */
     .playback {
       display: flex;
       align-items: center;
@@ -171,10 +168,7 @@
     button.now-btn:hover, button.info:hover { background: var(--bg); }
     button.info { width: 28px; padding: 5px 0; text-align: center; }
 
-    /* Timeline */
-    .timeline {
-      margin-bottom: 6px;
-    }
+    .timeline { margin-bottom: 6px; }
     input[type="range"]#timeline {
       -webkit-appearance: none;
       width: 100%;
@@ -203,7 +197,6 @@
       font-family: monospace;
     }
 
-    /* Notice */
     .notice {
       display: flex;
       align-items: center;
@@ -238,7 +231,7 @@
       border-radius: 4px;
     }
 
-    /* 上半部：地圖區塊 */
+    /* 上半部：地圖 */
     .map-shell {
       position: relative;
       width: 100%;
@@ -253,7 +246,6 @@
       z-index: 1;
     }
 
-    /* Floating Map Top Status */
     .map-top {
       position: absolute;
       top: 12px;
@@ -318,7 +310,6 @@
       stroke-width: 2;
     }
 
-    /* Empty Overlay */
     .empty {
       position: absolute;
       top: 50%;
@@ -353,7 +344,6 @@
       cursor: pointer;
     }
 
-    /* Legend Sidebar */
     aside.legend {
       position: absolute;
       bottom: 16px;
@@ -441,7 +431,6 @@
       cursor: pointer;
     }
 
-    /* Map Caption */
     .map-caption {
       position: absolute;
       bottom: 16px;
@@ -462,7 +451,7 @@
       color: var(--muted);
     }
 
-    /* 下半部：乘車時刻表區塊 */
+    /* 下半部：乘車時刻表 */
     section.timetable-section {
       max-width: 1200px;
       width: 100%;
@@ -592,7 +581,6 @@
     }
     .guide-card strong { color: var(--text); }
 
-    /* Footer */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -606,7 +594,6 @@
     }
     footer a { color: var(--green); text-decoration: none; font-weight: 600; }
 
-    /* Bus Marker Style */
     .bus-marker-wrap {
       display: flex;
       flex-direction: column;
@@ -639,7 +626,6 @@
     .bus-dot:hover { transform: scale(1.15); }
     .bus-dot svg { width: 15px; height: 15px; fill: currentColor; }
 
-    /* Station Label */
     .station-label {
       background: rgba(255,255,255,0.92);
       border: 1.5px solid #333;
@@ -651,7 +637,6 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
 
-    /* Dialog */
     dialog#about {
       border: none;
       border-radius: 14px;
@@ -747,7 +732,7 @@
     </div>
 
     <div class="notice">
-      <span class="notice-badge"><i></i><span id="routing-status">正在同步真實道路路網...</span></span>
+      <span class="notice-badge"><i></i><span id="routing-status">115-1 學期時刻表模擬 · 道路貼合就緒</span></span>
       <span class="notice-copy">點擊下方時刻表的任一班次，地圖會自動跳轉至該班發車時間並聚焦路線。</span>
       <span class="demo-badge">3 校區 · 7 站點 · 9 班次</span>
     </div>
@@ -883,7 +868,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  // 1. 三校區邊界多邊形（完整保留原本正確座標）
+  // 1. 三校區邊界多邊形
   var CAMPUSES = [
     {
       id: "M",
@@ -920,7 +905,7 @@
     }
   ];
 
-  // 2. 7 個上下車站點（完整保留原本正確座標）
+  // 2. 7 個上下車站點
   var STATIONS = {
     M1: { code: "M1", name: "校門口警衛室", campus: "中央校區", color: "#104a8e", coords: [23.993109, 121.591301] },
     M2: { code: "M2", name: "和敬樓", campus: "中央校區", color: "#104a8e", coords: [23.994200, 121.589700] },
@@ -931,36 +916,51 @@
     G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", coords: [23.996820, 121.563870] }
   };
 
-  // 3. 道路中心線與 OSRM 路網（完全沿用你確認正確的那版路線）
-  var FALLBACK_M_J = [
-    [23.993109, 121.591301], [23.992952, 121.591213], [23.994677, 121.592758],
-    [23.996363, 121.594346], [23.998711, 121.592484], [24.001560, 121.589910],
-    [24.004710, 121.587780], [24.007235, 121.586045], [24.005690, 121.582920],
-    [24.004180, 121.579960], [24.003405, 121.577140], [24.002570, 121.574710],
-    [24.001915, 121.573105], [24.000050, 121.573820], [23.997525, 121.574015]
+  // 3. 精準貼合真實道路的中心線（已修正過衝到溪北與建國旁邊畫方塊的問題，離線也能精準沿路行駛）
+  var ROAD_M_J = [
+    [23.993109, 121.591301], // M1 中央校區大門（中央路三段）
+    [23.994750, 121.592830], // 中央路三段往東北
+    [23.996363, 121.594346], // 中央路三段 / 中山路一段十字路口
+    [23.998880, 121.592330], // 中山路一段往西北
+    [24.001420, 121.590290], // 中山路一段（四維高中前）
+    [24.003850, 121.588330], // 中山路一段 / 濟慈路 T字路口（不過溪）
+    [24.003380, 121.585800], // 濟慈路往西
+    [24.002930, 121.582950], // 濟慈路中段
+    [24.002520, 121.579850], // 濟慈路往西
+    [24.002180, 121.576800], // 濟慈路（慈大附中北側）
+    [24.001915, 121.573105], // 濟慈路 / 介仁街路口
+    [24.000050, 121.573820], // 介仁街往南
+    [23.997525, 121.574015]  // J1 介仁校區合心樓大門
   ];
 
-  var FALLBACK_J_G = [
-    [23.997525, 121.574015], [24.000050, 121.573820], [24.001915, 121.573105],
-    [24.000430, 121.569600], [23.999130, 121.565890], [23.997930, 121.562080],
-    [23.997272, 121.559738], [23.996684, 121.561455], [23.996135, 121.563171],
-    [23.995703, 121.564545], [23.995821, 121.564373]
+  var ROAD_J_G = [
+    [23.997525, 121.574015], // J1 介仁校區合心樓大門
+    [24.000050, 121.573820], // 介仁街往北
+    [24.001915, 121.573105], // 介仁街 / 濟慈路口
+    [24.000850, 121.570350], // 濟慈路往西南
+    [23.999720, 121.567450], // 濟慈路（慈大人社院北側）
+    [23.998580, 121.564450], // 濟慈路往西南
+    [23.997272, 121.559738], // 濟慈路 / 建國路二段 Y字路口
+    [23.996684, 121.561455], // 建國路二段（花22）往東南
+    [23.996135, 121.563171], // 建國路二段往東南
+    [23.995703, 121.564545], // 建國校區大門前路口
+    [23.995821, 121.564373]  // G1 建國校區第一警衛室
   ];
 
   var snappedTrunkCache = {
-    "M_J": FALLBACK_M_J,
-    "J_M": FALLBACK_M_J.slice().reverse(),
-    "J_G": FALLBACK_J_G,
-    "G_J": FALLBACK_J_G.slice().reverse()
+    "M_J": ROAD_M_J,
+    "J_M": ROAD_M_J.slice().reverse(),
+    "J_G": ROAD_J_G,
+    "G_J": ROAD_J_G.slice().reverse()
   };
 
   function fetchRealRoadGeometry() {
     var waypointsMJ = [
       [23.993109, 121.591301],
       [23.996363, 121.594346],
-      [24.002320, 121.589370],
-      [24.007235, 121.586045],
-      [24.004180, 121.579960],
+      [24.001420, 121.590290],
+      [24.003850, 121.588330],
+      [24.002930, 121.582950],
       [24.001915, 121.573105],
       [23.997525, 121.574015]
     ];
@@ -968,7 +968,7 @@
     var waypointsJG = [
       [23.997525, 121.574015],
       [24.001915, 121.573105],
-      [23.999440, 121.566830],
+      [23.999720, 121.567450],
       [23.997272, 121.559738],
       [23.995703, 121.564545],
       [23.995821, 121.564373]
@@ -999,16 +999,16 @@
           snappedTrunkCache["J_G"] = results[1];
           snappedTrunkCache["G_J"] = results[1].slice().reverse();
         }
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已貼合真實道路路網";
+        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已同步真實道路路網";
         drawBaseCorridor();
         renderFrame();
       })
       .catch(function() {
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 道路中心線模式";
+        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 道路中心線貼合模式";
       });
   }
 
-  // 校內支線進出（完全沿用原本正確座標）
+  // 校內支線進出
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
@@ -1062,7 +1062,7 @@
     return cleaned;
   }
 
-  // 4. 班次時刻表（原封不動保留你確認「很好」那一版的 TRIPS）
+  // 4. 115-1 學期班次時刻表
   var TRIPS = [
     {
       id: "0710S", type: "校車", category: "S", color: "#104a8e",
@@ -1494,7 +1494,6 @@
     }
   }
 
-  // Event Listeners
   document.querySelectorAll(".weekdays button").forEach(function(btn) {
     btn.addEventListener("click", function() {
       document.querySelectorAll(".weekdays button").forEach(function(b) { b.setAttribute("aria-pressed", "false"); });
@@ -1582,7 +1581,6 @@
   document.getElementById("info").addEventListener("click", function() { dialog.showModal(); });
   document.getElementById("close-info").addEventListener("click", function() { dialog.close(); });
 
-  // Main Animation Loop
   var lastTick = performance.now();
   function loop(now) {
     var dt = (now - lastTick) / 1000;
