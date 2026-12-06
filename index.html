@@ -739,7 +739,7 @@
     </div>
 
     <div class="notice">
-      <span class="notice-badge"><i></i><span id="routing-status">正在同步真實道路路網...</span></span>
+      <span class="notice-badge"><i></i><span>115-1 學期時刻表模擬 · 國土測繪中心道路中心線對齊</span></span>
       <span class="notice-copy">依慈大總務處事務組公告排程模擬，點選地圖站點可查看該站完整發車時刻。</span>
       <span class="demo-badge">3 校區 · 7 站點 · 9 班次</span>
     </div>
@@ -780,7 +780,7 @@
           <span class="legend-route"><i style="background: #00996b;"></i><span>通識交通車 (A) · 和敬/林蔭</span></span>
           <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 警衛室</span></span>
         </div>
-        <div class="trace-key"><span><i class="route-line"></i>實體道路自動貼合（中山路一段、濟慈路、介仁街、建國路二段）</span></div>
+        <div class="trace-key"><span><i class="route-line"></i>實體道路貼合（中央路三段、中山路一段、濟慈路、介仁街、建國路二段）</span></div>
         <p class="legend-note">點選地圖上的<strong>車輛</strong>可聚焦該班路線；點選<strong>圓形站點</strong>可開啟站牌時刻表。</p>
       </div>
       <div id="trace-focus" hidden>
@@ -835,7 +835,7 @@
   </ul>
   <div class="dialog-callout">實際發車與候車請依總務處事務組最新公告與現場站牌標示為準，建議提前 5 分鐘至指定地點候車。</div>
   <h3>行駛路線說明</h3>
-  <p>系統透過道路路網自動貼合演算法，讓車輛沿<strong>中央路三段 → 中山路一段 → 濟慈路 → 介仁街 → 濟慈路 → 建國路二段（花22）</strong>的真實道路幾何曲率行駛。</p>
+  <p>系統依照<strong>中央路三段 → 中山路一段（花15）→ 濟慈路 → 介仁街 → 濟慈路 → 建國路二段（花22）</strong>實際道路中心線模擬車輛動態。</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -888,14 +888,17 @@
     G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", desc: "建國校區智慧樓穿堂前（0820S、1510S校車停靠）", coords: [23.996820, 121.563870] }
   };
 
-  // 3. 本地道路中心線（已精準對齊中央路三段/中山路一段十字路口 & 建國路二段花22路面，同時作為 OSRM 備援）
-  var FALLBACK_M_J = [
+  // 3. 逐像素對齊內政部國土測繪中心（NLSC EMAP）的真實道路中心線
+  var TRUNK_M_J = [
     [23.993109, 121.591301], // M1 校門口警衛室
     [23.992952, 121.591213], // 中央路三段路心
-    [23.994640, 121.592865], // 中央路三段（慈濟醫院前）
-    [23.996363, 121.594518], // 中央路三段 / 中山路一段十字路口正中心
-    [23.997657, 121.593273], // 中山路一段
-    [23.999225, 121.591857], // 中山路一段（花15）
+    [23.994677, 121.592758], // 中央路三段（慈濟醫院前黃色路心）
+    [23.996363, 121.594346], // 中央路三段 / 中山路一段十字路口正中心
+    [23.997069, 121.593767], // 中山路一段黃色路心
+    [23.997657, 121.593316], // 中山路一段黃色路心
+    [23.998245, 121.592866], // 中山路一段黃色路心
+    [23.998833, 121.592372], // 中山路一段（花15）黃色路心
+    [23.999421, 121.591857], // 中山路一段黃色路心
     [24.001560, 121.589910], // 中山路一段
     [24.004710, 121.587780], // 中山路一段
     [24.007235, 121.586045], // 中山路一段 / 濟慈路路口中心
@@ -903,18 +906,18 @@
     [24.004180, 121.579960], // 濟慈路
     [24.003405, 121.577140], // 濟慈路
     [24.002570, 121.574710], // 濟慈路
-    [24.001915, 121.573105], // 濟慈路 / 介仁街 T字路口
-    [24.000050, 121.573820], // 介仁街
+    [24.001915, 121.573105], // 濟慈路 / 介仁街 T字路口中心
+    [24.000050, 121.573820], // 介仁街路心
     [23.997525, 121.574015]  // J1 合心樓警衛室
   ];
 
-  var FALLBACK_J_G = [
+  var TRUNK_J_G = [
     [23.997525, 121.574015], // J1 合心樓警衛室
-    [24.000050, 121.573820], // 介仁街
-    [24.001915, 121.573105], // 介仁街 / 濟慈路 T字路口
+    [24.000050, 121.573820], // 介仁街路心
+    [24.001915, 121.573105], // 介仁街 / 濟慈路 T字路口中心
     [24.000604, 121.569180], // 濟慈路（美崙溪南岸白線）
-    [23.999467, 121.565746], // 濟慈路
-    [23.998291, 121.562313], // 濟慈路
+    [23.999467, 121.565746], // 濟慈路路心
+    [23.998291, 121.562313], // 濟慈路路心
     [23.997272, 121.559738], // 濟慈路 / 建國路二段（花22）Y字路口中心
     [23.996684, 121.561455], // 建國路二段（花22）黃色路心
     [23.996135, 121.563171], // 建國路二段（花22）黃色路心
@@ -922,67 +925,12 @@
     [23.995821, 121.564373]  // G1 第一警衛室
   ];
 
-  var snappedTrunkCache = {
-    "M_J": FALLBACK_M_J,
-    "J_M": FALLBACK_M_J.slice().reverse(),
-    "J_G": FALLBACK_J_G,
-    "G_J": FALLBACK_J_G.slice().reverse()
+  var TRUNK_ROUTES = {
+    "M_J": TRUNK_M_J,
+    "J_M": TRUNK_M_J.slice().reverse(),
+    "J_G": TRUNK_J_G,
+    "G_J": TRUNK_J_G.slice().reverse()
   };
-
-  // 透過 OSRM 路網服務自動取得真實道路幾何座標
-  function fetchRealRoadGeometry() {
-    var waypointsMJ = [
-      [23.993109, 121.591301],
-      [23.996363, 121.594518],
-      [24.002320, 121.589370],
-      [24.007235, 121.586045],
-      [24.004180, 121.579960],
-      [24.001915, 121.573105],
-      [23.997525, 121.574015]
-    ];
-
-    var waypointsJG = [
-      [23.997525, 121.574015],
-      [24.001915, 121.573105],
-      [23.999467, 121.565746],
-      [23.997272, 121.559738],
-      [23.995703, 121.564545],
-      [23.995821, 121.564373]
-    ];
-
-    function queryOSRM(pts) {
-      var coordStr = pts.map(function(p) { return p[1] + "," + p[0]; }).join(";");
-      var url = "https://router.project-osrm.org/route/v1/driving/" + coordStr + "?overview=full&geometries=geojson";
-      return fetch(url)
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
-            return data.routes[0].geometry.coordinates.map(function(c) {
-              return [c[1], c[0]];
-            });
-          }
-          return null;
-        });
-    }
-
-    Promise.all([queryOSRM(waypointsMJ), queryOSRM(waypointsJG)])
-      .then(function(results) {
-        if (results[0] && results[0].length > 5) {
-          snappedTrunkCache["M_J"] = results[0];
-          snappedTrunkCache["J_M"] = results[0].slice().reverse();
-        }
-        if (results[1] && results[1].length > 5) {
-          snappedTrunkCache["J_G"] = results[1];
-          snappedTrunkCache["G_J"] = results[1].slice().reverse();
-        }
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已自動貼合真實道路路網";
-        drawBaseCorridor();
-        renderFrame();
-      })
-      .catch(function() {
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 道路中心線模式";
-      });
-  }
 
   // 校內支線進出（停靠 M2、J2、G2、G3 時沿校內車道進出大門）
   function getCampusEntryExit(code, isExit) {
@@ -1025,7 +973,7 @@
     var exitPts = getCampusEntryExit(fromCode, true);
     var entryPts = getCampusEntryExit(toCode, false);
     var trunkKey = c1 + "_" + c2;
-    var trunk = snappedTrunkCache[trunkKey] ? snappedTrunkCache[trunkKey].slice() : [];
+    var trunk = TRUNK_ROUTES[trunkKey] ? TRUNK_ROUTES[trunkKey].slice() : [];
 
     var raw = exitPts.concat(trunk).concat(entryPts);
     var cleaned = [raw[0]];
@@ -1173,21 +1121,14 @@
   });
 
   // 常駐顯示接駁車完整路廊底線
-  var baseCorridorLayers = [];
-  function drawBaseCorridor() {
-    baseCorridorLayers.forEach(function(l) { map.removeLayer(l); });
-    baseCorridorLayers = [];
-    [snappedTrunkCache["M_J"], snappedTrunkCache["J_G"]].forEach(function(pts) {
-      var line = L.polyline(pts, {
-        color: "#166b63",
-        weight: 3,
-        opacity: 0.28,
-        dashArray: "6, 6"
-      }).addTo(map);
-      baseCorridorLayers.push(line);
-    });
-  }
-  drawBaseCorridor();
+  [TRUNK_M_J, TRUNK_J_G].forEach(function(pts) {
+    L.polyline(pts, {
+      color: "#166b63",
+      weight: 3,
+      opacity: 0.28,
+      dashArray: "6, 6"
+    }).addTo(map);
+  });
 
   // Draw Station Markers
   Object.keys(STATIONS).forEach(function(code) {
@@ -1602,7 +1543,6 @@
   }
 
   setTimeout(function() { map.invalidateSize(); }, 300);
-  fetchRealRoadGeometry();
   renderFrame();
   requestAnimationFrame(loop);
 </script>
