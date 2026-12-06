@@ -32,6 +32,7 @@
       flex-direction: column;
       min-height: 100vh;
     }
+    /* Header Controls */
     header.controls {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -40,6 +41,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       position: sticky;
       top: 0;
+      flex-shrink: 0;
     }
     .toolbar {
       display: flex;
@@ -92,6 +94,7 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+    /* Weekdays */
     .weekdays {
       border: none;
       display: flex;
@@ -117,6 +120,7 @@
       background: var(--green);
       color: white;
     }
+    /* Playback */
     .playback {
       display: flex;
       align-items: center;
@@ -168,7 +172,10 @@
     button.now-btn:hover, button.info:hover { background: var(--bg); }
     button.info { width: 28px; padding: 5px 0; text-align: center; }
 
-    .timeline { margin-bottom: 6px; }
+    /* Timeline */
+    .timeline {
+      margin-bottom: 6px;
+    }
     input[type="range"]#timeline {
       -webkit-appearance: none;
       width: 100%;
@@ -197,6 +204,7 @@
       font-family: monospace;
     }
 
+    /* Notice */
     .notice {
       display: flex;
       align-items: center;
@@ -231,12 +239,12 @@
       border-radius: 4px;
     }
 
-    /* 上半部：地圖 */
+    /* Map Shell */
     .map-shell {
       position: relative;
+      height: 62vh;
+      min-height: 440px;
       width: 100%;
-      height: 56vh;
-      min-height: 400px;
       border-bottom: 2px solid var(--border);
       overflow: hidden;
     }
@@ -246,6 +254,7 @@
       z-index: 1;
     }
 
+    /* Floating Map Top Status */
     .map-top {
       position: absolute;
       top: 12px;
@@ -310,6 +319,7 @@
       stroke-width: 2;
     }
 
+    /* Empty Overlay */
     .empty {
       position: absolute;
       top: 50%;
@@ -318,7 +328,7 @@
       z-index: 850;
       background: rgba(255,255,255,0.95);
       backdrop-filter: blur(6px);
-      padding: 16px 24px;
+      padding: 20px 28px;
       border-radius: 14px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(0,0,0,0.15);
@@ -326,27 +336,28 @@
     }
     .empty[hidden] { display: none; }
     .empty-icon {
-      font-size: 1.5rem;
+      font-size: 1.8rem;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: var(--green);
     }
-    .empty strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
-    .empty p { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .empty strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .empty p { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
     .empty button {
       background: var(--green);
       color: white;
       border: none;
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 6px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
+    /* Legend Sidebar */
     aside.legend {
       position: absolute;
-      bottom: 16px;
+      bottom: 24px;
       left: 12px;
       z-index: 800;
       background: rgba(255,255,255,0.95);
@@ -354,20 +365,20 @@
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.12);
       border: 1px solid var(--border);
-      width: 260px;
+      width: 255px;
       overflow: hidden;
     }
     .legend-toggle {
       width: 100%;
       background: transparent;
       border: none;
-      padding: 8px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text);
       border-bottom: 1px solid var(--border);
     }
@@ -375,7 +386,7 @@
     .legend[data-collapsed="true"] .legend-content { display: none; }
     .legend-title span {
       font-weight: 500;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-left: 6px;
     }
@@ -384,14 +395,14 @@
       color: var(--green);
     }
     .legend-content {
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 10px 12px;
+      font-size: 0.8rem;
     }
     #legend-items {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
     .legend-route {
       display: flex;
@@ -400,23 +411,38 @@
       font-weight: 600;
     }
     .legend-route i {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       border-radius: 3px;
       display: inline-block;
     }
+    .trace-key {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .route-line {
+      display: inline-block;
+      width: 16px;
+      height: 3px;
+      background: var(--green);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
     .legend-note {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
       line-height: 1.4;
+      margin-top: 4px;
     }
     #trace-focus {
-      padding: 7px 12px;
+      padding: 8px 12px;
       background: var(--green-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--green-dark);
     }
@@ -427,33 +453,141 @@
       color: var(--green);
       border-radius: 4px;
       padding: 2px 6px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       cursor: pointer;
     }
 
+    /* Station Card */
+    aside.station-card {
+      position: absolute;
+      top: 56px;
+      right: 12px;
+      z-index: 820;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+      border: 1px solid var(--border);
+      width: 300px;
+      max-height: calc(100% - 90px);
+      overflow-y: auto;
+      padding: 14px;
+    }
+    aside.station-card[hidden] { display: none; }
+    .station-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green);
+    }
+    #station-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    #close-station {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .station-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .station-routes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .route-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: white;
+    }
+    .station-card h3 {
+      font-size: 0.85rem;
+      margin: 10px 0 6px 0;
+      color: var(--text);
+    }
+    .station-time-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .station-time-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .station-time-list li.passed {
+      opacity: 0.55;
+    }
+    .trip-badge {
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .station-all {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .station-all summary {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .station-footnote {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Map Caption */
     .map-caption {
       position: absolute;
-      bottom: 16px;
+      bottom: 24px;
       right: 12px;
       z-index: 790;
       background: rgba(255,255,255,0.88);
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       text-align: right;
       border: 1px solid var(--border);
       pointer-events: none;
     }
     .map-caption span {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 400;
       color: var(--muted);
     }
 
     /* 下半部：乘車時刻表 */
     section.timetable-section {
-      max-width: 1200px;
+      max-width: 1240px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 16px 32px;
@@ -497,7 +631,6 @@
       color: white;
       border-color: var(--green);
     }
-
     .table-wrap {
       background: var(--surface);
       border-radius: 12px;
@@ -570,9 +703,6 @@
     .guide-card h3 {
       font-size: 0.9rem;
       margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .guide-card li {
       list-style: none;
@@ -581,19 +711,22 @@
     }
     .guide-card strong { color: var(--text); }
 
+    /* Footer */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 10px 16px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      flex-shrink: 0;
     }
     footer a { color: var(--green); text-decoration: none; font-weight: 600; }
 
+    /* Bus Marker Style */
     .bus-marker-wrap {
       display: flex;
       flex-direction: column;
@@ -626,6 +759,7 @@
     .bus-dot:hover { transform: scale(1.15); }
     .bus-dot svg { width: 15px; height: 15px; fill: currentColor; }
 
+    /* Station Label */
     .station-label {
       background: rgba(255,255,255,0.92);
       border: 1.5px solid #333;
@@ -637,11 +771,12 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
 
+    /* Dialog */
     dialog#about {
       border: none;
       border-radius: 14px;
       padding: 20px;
-      max-width: 540px;
+      max-width: 520px;
       width: 90%;
       box-shadow: 0 12px 32px rgba(0,0,0,0.25);
       margin: auto;
@@ -661,6 +796,7 @@
       color: var(--muted);
     }
     dialog#about h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    dialog#about h3 { font-size: 0.95rem; margin: 12px 0 6px 0; }
     dialog#about p, dialog#about li {
       font-size: 0.84rem;
       line-height: 1.55;
@@ -693,7 +829,7 @@
         </span>
         <div>
           <h1>慈大接駁車<span class="version">TCU · 115-1</span></h1>
-          <p>上方即時動態路線地圖 · 下方三校區乘車時刻表</p>
+          <p>上方三校區即時動態地圖 · 下方完整乘車時刻表</p>
         </div>
       </div>
 
@@ -708,7 +844,7 @@
       </fieldset>
 
       <div class="playback">
-        <time id="clock">07:42:00</time>
+        <time id="clock">09:54:00</time>
         <button id="play" class="play">
           <svg id="play-icon" viewBox="0 0 20 20"><path d="M5 4h4v12H5zm6 0h4v12h-4z"></path></svg>
           <span id="play-label">暫停</span>
@@ -725,15 +861,15 @@
     </div>
 
     <div class="timeline">
-      <input type="range" id="timeline" min="0" max="86400" step="1" value="27720">
+      <input type="range" id="timeline" min="0" max="86400" step="1" value="35640">
       <div class="ticks">
         <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
       </div>
     </div>
 
     <div class="notice">
-      <span class="notice-badge"><i></i><span id="routing-status">115-1 學期時刻表模擬 · 道路貼合就緒</span></span>
-      <span class="notice-copy">點擊下方時刻表的任一班次，地圖會自動跳轉至該班發車時間並聚焦路線。</span>
+      <span class="notice-badge"><i></i><span id="routing-status">115-1 學期時刻表模擬 · 鎖定真實道路中心線</span></span>
+      <span class="notice-copy">依慈大總務處事務組公告排程模擬，點選地圖站點或下方時刻表可快速跳轉。</span>
       <span class="demo-badge">3 校區 · 7 站點 · 9 班次</span>
     </div>
   </header>
@@ -765,21 +901,41 @@
 
     <aside class="legend" id="legend" data-collapsed="false">
       <button id="legend-toggle" class="legend-toggle">
-        <span class="legend-title">路線圖例<span id="legend-count">9 班次 / 7 站點</span></span>
+        <span class="legend-title">三校區路網<span id="legend-count">9 班次 / 7 站點</span></span>
         <span id="legend-action">收合</span>
       </button>
       <div id="legend-content" class="legend-content">
         <div id="legend-items">
-          <span class="legend-route"><i style="background: #104a8e;"></i><span>校車 (S) · 0710S / 0820S / 1510S</span></span>
-          <span class="legend-route"><i style="background: #00996b;"></i><span>通識車 (A) · 0910A~1710A</span></span>
-          <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 2110T</span></span>
+          <span class="legend-route"><i style="background: #104a8e;"></i><span>校車 (S) · 校門口/智慧樓</span></span>
+          <span class="legend-route"><i style="background: #00996b;"></i><span>通識交通車 (A) · 和敬/林蔭</span></span>
+          <span class="legend-route"><i style="background: #b38b00;"></i><span>夜間計程車 (T) · 警衛室</span></span>
         </div>
-        <p class="legend-note">點選地圖車輛或下方時刻表可聚焦該班行駛路徑。</p>
+        <div class="trace-key"><span><i class="route-line"></i>中央路三段 · 中山路一段 · 濟慈路 · 介仁街</span></div>
+        <p class="legend-note">點選地圖上的<strong>車輛</strong>可聚焦該班路線；點選<strong>圓形站點</strong>可開啟站牌時刻表。</p>
       </div>
       <div id="trace-focus" hidden>
         <span id="trace-focus-text"></span>
         <button id="clear-focus">取消</button>
       </div>
+    </aside>
+
+    <aside id="station-card" class="station-card" hidden>
+      <div class="station-card-header">
+        <div>
+          <span class="eyebrow" id="station-campus-eyebrow">站點時刻</span>
+          <h2 id="station-title">M1 校門口警衛室</h2>
+        </div>
+        <button id="close-station" aria-label="關閉站點時刻">×</button>
+      </div>
+      <p id="station-meta" class="station-meta"></p>
+      <div id="station-routes" class="station-routes"></div>
+      <h3 id="station-next-title">接下來班次</h3>
+      <ol id="station-next" class="station-time-list"></ol>
+      <details id="station-all" class="station-all" open>
+        <summary id="station-all-summary">所選星期全部時刻</summary>
+        <ol id="station-all-list" class="station-time-list"></ol>
+      </details>
+      <p class="station-footnote">依慈濟大學總務處 115-1 學期三校區交通車時刻表建置。點擊列表時間可直接跳轉模擬。</p>
     </aside>
 
     <div class="map-caption">
@@ -846,24 +1002,27 @@
   </section>
 
   <footer>
-    <span>慈濟大學三校區交通車模擬系統 · 115-1 學期時刻表版</span>
-    <span>資料來源：<a href="https://gas.tcu.edu.tw/?page_id=369" target="_blank" rel="noopener">慈濟大學總務處事務組</a></span>
+    <span>慈濟大學三校區交通車模擬系統 · 參考 P140 架構製作</span>
+    <span>資料來源：慈濟大學總務處事務組 (115-1 學期排程)</span>
   </footer>
 </main>
 
 <dialog id="about">
   <div class="dialog-heading">
-    <span class="eyebrow">TCU SHUTTLE · 115-1 學期時刻表</span>
+    <span class="eyebrow">TCU SHUTTLE · 115-1 學期模擬</span>
     <button id="close-info" aria-label="關閉說明">×</button>
   </div>
-  <h2>慈濟大學三校區交通車乘車說明</h2>
-  <p>本網頁上方為三校區道路模擬地圖，下方為 115 學年度第 1 學期乘車時刻表：</p>
+  <h2>看見排程，讓三校區接駁一目了然。</h2>
+  <p>本系統依據慈濟大學總務處事務組公告之 115 學年度第 1 學期三校區交通車時刻表製作，整合中央校區、介仁校區與建國校區共 7 個候車站點與 9 個固定班次。</p>
   <ul>
-    <li><strong>1521A 與 2110T</strong> 僅週一至週四行駛，週五停開。</li>
-    <li><strong>週末與國定假日</strong>（9/25、9/28、10/9、10/26、11/25、12/25、1/1）全數停駛。</li>
-    <li>點擊時刻表任一列，時間軸會自動跳轉至該班車發車前並在地圖上標示完整路線。</li>
+    <li><strong>校車 (S)</strong>：0710S、0820S、1510S（週一至週五行駛）。</li>
+    <li><strong>通識交通車 (A)</strong>：0910A、1210A、1310A、1710A（週一至週五）；1521A（僅週一至週四）。</li>
+    <li><strong>夜間計程車 (T)</strong>：2110T（僅週一至週四行駛）。</li>
+    <li><strong>週末停駛</strong>：週六、週日與國定假日全數停駛。</li>
   </ul>
   <div class="dialog-callout">實際發車與候車請依總務處事務組最新公告與現場站牌標示為準，建議提前 5 分鐘至指定地點候車。</div>
+  <h3>行駛路線說明</h3>
+  <p>車輛直接沿<strong>中央路三段 → 中山路一段 → 濟慈路 → 介仁街 → 濟慈路 → 建國校區北側車道</strong>行駛，不會受外部路徑引擎單行道誤判而繞路。</p>
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -907,44 +1066,57 @@
 
   // 2. 7 個上下車站點
   var STATIONS = {
-    M1: { code: "M1", name: "校門口警衛室", campus: "中央校區", color: "#104a8e", coords: [23.993109, 121.591301] },
-    M2: { code: "M2", name: "和敬樓", campus: "中央校區", color: "#104a8e", coords: [23.994200, 121.589700] },
-    J1: { code: "J1", name: "合心樓警衛室", campus: "介仁校區", color: "#bc6b1f", coords: [23.997525, 121.574015] },
-    J2: { code: "J2", name: "立心樓側門停車場", campus: "介仁校區", color: "#bc6b1f", coords: [23.998300, 121.573100] },
-    G1: { code: "G1", name: "第一警衛室", campus: "建國校區", color: "#00996b", coords: [23.995821, 121.564373] },
-    G2: { code: "G2", name: "校門林蔭大道", campus: "建國校區", color: "#00996b", coords: [23.996320, 121.564170] },
-    G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", coords: [23.996820, 121.563870] }
+    M1: { code: "M1", name: "校門口警衛室", campus: "中央校區", color: "#104a8e", desc: "中央路三段校門口警衛室旁（校車、夜間計程車停靠）", coords: [23.993109, 121.591301] },
+    M2: { code: "M2", name: "和敬樓", campus: "中央校區", color: "#104a8e", desc: "中央校區內和敬樓前廣場（通識交通車、部分校車停靠）", coords: [23.994200, 121.589700] },
+    J1: { code: "J1", name: "合心樓警衛室", campus: "介仁校區", color: "#bc6b1f", desc: "介仁街底大門合心樓警衛室（校車、夜間計程車停靠）", coords: [23.997525, 121.574015] },
+    J2: { code: "J2", name: "立心樓側門停車場", campus: "介仁校區", color: "#bc6b1f", desc: "介仁校區立心樓側門停車場（通識交通車、部分校車停靠）", coords: [23.998300, 121.573100] },
+    G1: { code: "G1", name: "第一警衛室", campus: "建國校區", color: "#00996b", desc: "建國路二段北側第一警衛室（夜間計程車停靠）", coords: [23.995821, 121.564373] },
+    G2: { code: "G2", name: "校門林蔭大道", campus: "建國校區", color: "#00996b", desc: "建國校區正門內林蔭大道（通識交通車、0710S校車停靠）", coords: [23.996320, 121.564170] },
+    G3: { code: "G3", name: "智慧樓穿堂", campus: "建國校區", color: "#00996b", desc: "建國校區智慧樓穿堂前（0820S、1510S校車停靠）", coords: [23.996820, 121.563870] }
   };
 
-  // 3. 精準貼合真實道路的中心線（已修正過衝到溪北與建國旁邊畫方塊的問題，離線也能精準沿路行駛）
+  // 3. 加密貼齊國土測繪底圖真實道路中心線的固定座標（完全不連 OSRM，絕對不會變回去，也不會切空地）
   var ROAD_M_J = [
-    [23.993109, 121.591301], // M1 中央校區大門（中央路三段）
-    [23.994750, 121.592830], // 中央路三段往東北
-    [23.996363, 121.594346], // 中央路三段 / 中山路一段十字路口
-    [23.998880, 121.592330], // 中山路一段往西北
-    [24.001420, 121.590290], // 中山路一段（四維高中前）
-    [24.003850, 121.588330], // 中山路一段 / 濟慈路 T字路口（不過溪）
-    [24.003380, 121.585800], // 濟慈路往西
-    [24.002930, 121.582950], // 濟慈路中段
-    [24.002520, 121.579850], // 濟慈路往西
-    [24.002180, 121.576800], // 濟慈路（慈大附中北側）
-    [24.001915, 121.573105], // 濟慈路 / 介仁街路口
-    [24.000050, 121.573820], // 介仁街往南
-    [23.997525, 121.574015]  // J1 介仁校區合心樓大門
+    [23.993109, 121.591301], // M1 中央校區校門口（中央路三段）
+    [23.994750, 121.592830],
+    [23.996363, 121.594346], // 中央路三段 / 中山路一段路口
+    [23.997620, 121.593370], // 中山路一段往北
+    [23.998880, 121.592360],
+    [24.000180, 121.591220],
+    [24.001560, 121.589910],
+    [24.003150, 121.588810],
+    [24.004710, 121.587780],
+    [24.005820, 121.587020],
+    [24.006735, 121.586365], // 中山路一段 / 濟慈路轉角中心（精準轉彎不超出）
+    [24.006260, 121.584780], // 濟慈路往西
+    [24.005720, 121.583050],
+    [24.004960, 121.581520],
+    [24.004180, 121.579960],
+    [24.003760, 121.578550],
+    [24.003380, 121.577120],
+    [24.002970, 121.575910],
+    [24.002550, 121.574680],
+    [24.001915, 121.573105], // 濟慈路 / 介仁街口
+    [24.000980, 121.573480], // 介仁街往南
+    [24.000050, 121.573820],
+    [23.998820, 121.573950],
+    [23.997525, 121.574015]  // J1 介仁校區合心樓警衛室
   ];
 
   var ROAD_J_G = [
-    [23.997525, 121.574015], // J1 介仁校區合心樓大門
-    [24.000050, 121.573820], // 介仁街往北
-    [24.001915, 121.573105], // 介仁街 / 濟慈路口
-    [24.000850, 121.570350], // 濟慈路往西南
-    [23.999720, 121.567450], // 濟慈路（慈大人社院北側）
-    [23.998580, 121.564450], // 濟慈路往西南
-    [23.997272, 121.559738], // 濟慈路 / 建國路二段 Y字路口
-    [23.996684, 121.561455], // 建國路二段（花22）往東南
-    [23.996135, 121.563171], // 建國路二段往東南
-    [23.995703, 121.564545], // 建國校區大門前路口
-    [23.995821, 121.564373]  // G1 建國校區第一警衛室
+    [23.997525, 121.574015], // J1 介仁校區合心樓警衛室
+    [23.998820, 121.573950], // 原路沿介仁街往北回濟慈路
+    [24.000050, 121.573820],
+    [24.000980, 121.573480],
+    [24.001915, 121.573105], // 濟慈路 / 介仁街口
+    [24.001380, 121.571820], // 沿濟慈路彎道中心線往西（嚴格貼齊馬路，不切空地）
+    [24.000850, 121.570550],
+    [24.000360, 121.569250],
+    [23.999920, 121.567950],
+    [23.999510, 121.566650],
+    [23.999110, 121.565380],
+    [23.998740, 121.564220],
+    [23.998480, 121.563430]  // 濟慈路建國校區北側入口（對齊白色校內聯絡道入口）
   ];
 
   var snappedTrunkCache = {
@@ -954,61 +1126,7 @@
     "G_J": ROAD_J_G.slice().reverse()
   };
 
-  function fetchRealRoadGeometry() {
-    var waypointsMJ = [
-      [23.993109, 121.591301],
-      [23.996363, 121.594346],
-      [24.001420, 121.590290],
-      [24.003850, 121.588330],
-      [24.002930, 121.582950],
-      [24.001915, 121.573105],
-      [23.997525, 121.574015]
-    ];
-
-    var waypointsJG = [
-      [23.997525, 121.574015],
-      [24.001915, 121.573105],
-      [23.999720, 121.567450],
-      [23.997272, 121.559738],
-      [23.995703, 121.564545],
-      [23.995821, 121.564373]
-    ];
-
-    function queryOSRM(pts) {
-      var coordStr = pts.map(function(p) { return p[1] + "," + p[0]; }).join(";");
-      var url = "https://router.project-osrm.org/route/v1/driving/" + coordStr + "?overview=full&geometries=geojson";
-      return fetch(url)
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
-            return data.routes[0].geometry.coordinates.map(function(c) {
-              return [c[1], c[0]];
-            });
-          }
-          return null;
-        });
-    }
-
-    Promise.all([queryOSRM(waypointsMJ), queryOSRM(waypointsJG)])
-      .then(function(results) {
-        if (results[0] && results[0].length > 5) {
-          snappedTrunkCache["M_J"] = results[0];
-          snappedTrunkCache["J_M"] = results[0].slice().reverse();
-        }
-        if (results[1] && results[1].length > 5) {
-          snappedTrunkCache["J_G"] = results[1];
-          snappedTrunkCache["G_J"] = results[1].slice().reverse();
-        }
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 已同步真實道路路網";
-        drawBaseCorridor();
-        renderFrame();
-      })
-      .catch(function() {
-        document.getElementById("routing-status").textContent = "115-1 學期時刻表模擬 · 道路中心線貼合模式";
-      });
-  }
-
-  // 校內支線進出
+  // 校內支線進出（嚴格沿建國校區白色校內車道進入各站）
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
@@ -1028,16 +1146,26 @@
       }
     }
     if (campus === "G") {
-      if (code === "G1") return [[23.995821, 121.564373]];
-      if (code === "G2") {
-        return isExit
-          ? [[23.996320, 121.564170], [23.995821, 121.564373]]
-          : [[23.995821, 121.564373], [23.996320, 121.564170]];
-      }
+      // 沿濟慈路北側入口轉入建國校區內部白色車道
+      var gateNorth = [23.998480, 121.563430];
+      var laneBend1 = [23.997920, 121.563620];
+      var laneBend2 = [23.997650, 121.564850];
+      var laneBend3 = [23.997100, 121.565100];
+      var laneBend4 = [23.996650, 121.564020];
       if (code === "G3") {
         return isExit
-          ? [[23.996820, 121.563870], [23.996320, 121.564170], [23.995821, 121.564373]]
-          : [[23.995821, 121.564373], [23.996320, 121.564170], [23.996820, 121.563870]];
+          ? [[23.996820, 121.563870], laneBend4, laneBend3, laneBend2, laneBend1, gateNorth]
+          : [gateNorth, laneBend1, laneBend2, laneBend3, laneBend4, [23.996820, 121.563870]];
+      }
+      if (code === "G2") {
+        return isExit
+          ? [[23.996320, 121.564170], [23.996820, 121.563870], laneBend4, laneBend3, laneBend2, laneBend1, gateNorth]
+          : [gateNorth, laneBend1, laneBend2, laneBend3, laneBend4, [23.996820, 121.563870], [23.996320, 121.564170]];
+      }
+      if (code === "G1") {
+        return isExit
+          ? [[23.995821, 121.564373], [23.996320, 121.564170], [23.996820, 121.563870], laneBend4, laneBend3, laneBend2, laneBend1, gateNorth]
+          : [gateNorth, laneBend1, laneBend2, laneBend3, laneBend4, [23.996820, 121.563870], [23.996320, 121.564170], [23.995821, 121.564373]];
       }
     }
     return [STATIONS[code].coords];
@@ -1062,11 +1190,11 @@
     return cleaned;
   }
 
-  // 4. 115-1 學期班次時刻表
+  // 4. 官方 115-1 學期班次時刻表
   var TRIPS = [
     {
       id: "0710S", type: "校車", category: "S", color: "#104a8e",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 7*3600 + 40*60 },
         { code: "J2", time: 7*3600 + 50*60 },
@@ -1077,7 +1205,7 @@
     },
     {
       id: "0820S", type: "校車", category: "S", color: "#104a8e",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "G3", time: 8*3600 + 20*60 },
         { code: "J1", time: 8*3600 + 25*60 },
@@ -1088,7 +1216,7 @@
     },
     {
       id: "0910A", type: "通識交通車", category: "A", color: "#00996b",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 9*3600 + 50*60 },
         { code: "J2", time: 10*3600 + 0*60 },
@@ -1099,7 +1227,7 @@
     },
     {
       id: "1210A", type: "通識交通車", category: "A", color: "#00996b",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 12*3600 + 20*60 },
         { code: "J2", time: 12*3600 + 30*60 },
@@ -1110,7 +1238,7 @@
     },
     {
       id: "1310A", type: "通識交通車", category: "A", color: "#00996b",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 13*3600 + 0*60 },
         { code: "J2", time: 13*3600 + 10*60 },
@@ -1121,7 +1249,7 @@
     },
     {
       id: "1510S", type: "校車", category: "S", color: "#104a8e",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 15*3600 + 25*60 },
         { code: "J2", time: 15*3600 + 35*60 },
@@ -1132,7 +1260,7 @@
     },
     {
       id: "1521A", type: "通識交通車", category: "A", color: "#00996b",
-      days: [1, 2, 3, 4], daysLabel: "週一～週四",
+      days: [1, 2, 3, 4],
       stops: [
         { code: "G2", time: 15*3600 + 25*60 },
         { code: "J2", time: 15*3600 + 30*60 },
@@ -1141,7 +1269,7 @@
     },
     {
       id: "1710A", type: "通識交通車", category: "A", color: "#00996b",
-      days: [1, 2, 3, 4, 5], daysLabel: "週一～週五",
+      days: [1, 2, 3, 4, 5],
       stops: [
         { code: "M2", time: 17*3600 + 40*60 },
         { code: "J2", time: 17*3600 + 50*60 },
@@ -1152,7 +1280,7 @@
     },
     {
       id: "2110T", type: "計程車", category: "T", color: "#b38b00",
-      days: [1, 2, 3, 4], daysLabel: "週一～週四",
+      days: [1, 2, 3, 4],
       stops: [
         { code: "M1", time: 21*3600 + 40*60 },
         { code: "J1", time: 21*3600 + 50*60 },
@@ -1169,10 +1297,11 @@
   var INITIAL_ZOOM = 15;
 
   var selectedDay = 1;
-  var simTime = 7 * 3600 + 42 * 60;
+  var simTime = 9 * 3600 + 54 * 60;
   var isPlaying = true;
   var speed = 60;
   var focusedTripId = null;
+  var selectedStationCode = null;
   var campusFilter = "ALL";
   var busMarkers = {};
   var activePolylines = [];
@@ -1229,6 +1358,11 @@
       direction: "top",
       offset: [0, -8],
       className: "station-label"
+    });
+
+    marker.on("click", function(e) {
+      L.DomEvent.stopPropagation(e);
+      openStationCard(st.code);
     });
   });
 
@@ -1292,7 +1426,7 @@
     return allPts;
   }
 
-  // 渲染下方乘車時刻表
+  // 下半部：渲染完整乘車時刻表
   function renderTimetable(activeIds) {
     var tbody = document.getElementById("timetable-body");
     tbody.innerHTML = "";
@@ -1310,6 +1444,7 @@
 
       var firstStop = t.stops[0];
       var lastStop = t.stops[t.stops.length - 1];
+      var daysLabel = t.days.length === 5 ? "週一～週五" : "週一～週四";
       var seqHtml = t.stops.map(function(s) {
         return "<strong>" + formatTimeHM(s.time) + "</strong> " + s.code + "(" + STATIONS[s.code].name + ")";
       }).join(" → ");
@@ -1317,7 +1452,7 @@
       tr.innerHTML =
         '<td><span class="trip-code-pill" style="background:' + t.color + '">' + t.id + '</span></td>' +
         '<td>' + t.type + '</td>' +
-        '<td>' + t.daysLabel + '</td>' +
+        '<td>' + daysLabel + '</td>' +
         '<td><strong>' + formatTimeHM(firstStop.time) + '</strong><span class="stop-sub">' + firstStop.code + ' ' + STATIONS[firstStop.code].name + '</span></td>' +
         '<td style="text-align:left; font-size:0.8rem; line-height:1.5;">' + seqHtml + '</td>' +
         '<td><strong>' + formatTimeHM(lastStop.time) + '</strong><span class="stop-sub">' + lastStop.code + ' ' + STATIONS[lastStop.code].name + '</span></td>';
@@ -1375,11 +1510,11 @@
         if (simTime < trip.stops[0].time) {
           pos = STATIONS[trip.stops[0].code].coords;
           isDwelling = true;
-          statusNote = "準備發車 (" + trip.stops[0].code + ")";
+          statusNote = "準備發車";
         } else if (simTime >= trip.stops[trip.stops.length - 1].time) {
           pos = STATIONS[trip.stops[trip.stops.length - 1].code].coords;
           isDwelling = true;
-          statusNote = "已抵達 " + trip.stops[trip.stops.length - 1].code;
+          statusNote = "已抵達終點";
         } else {
           for (var i = 0; i < trip.stops.length - 1; i++) {
             var s1 = trip.stops[i];
@@ -1394,7 +1529,7 @@
                 var prog = (simTime - s1.time - DWELL_SEC) / moveDur;
                 var segPts = buildFullSegmentPath(s1.code, s2.code);
                 pos = interpolatePath(segPts, prog);
-                statusNote = s1.code + " → " + s2.code;
+                statusNote = "往 " + s2.code;
               }
               break;
             }
@@ -1480,20 +1615,108 @@
       dot.classList.remove("idle");
       emptyCard.hidden = true;
     }
+
+    if (selectedStationCode) {
+      renderStationTimes(selectedStationCode);
+    }
   }
 
   function updateFocusUI() {
     var box = document.getElementById("trace-focus");
     if (focusedTripId) {
       var t = TRIPS.find(function(x) { return x.id === focusedTripId; });
-      var seq = t.stops.map(function(s) { return s.code; }).join("→");
-      document.getElementById("trace-focus-text").textContent = "聚焦：" + t.id + " (" + seq + ")";
+      document.getElementById("trace-focus-text").textContent = "聚焦路線：" + t.id + " (" + t.type + ")";
       box.hidden = false;
     } else {
       box.hidden = true;
     }
   }
 
+  function openStationCard(code) {
+    selectedStationCode = code;
+    var st = STATIONS[code];
+    document.getElementById("station-campus-eyebrow").textContent = st.campus + " · 站點時刻";
+    document.getElementById("station-title").textContent = st.code + " " + st.name;
+    document.getElementById("station-meta").textContent = st.desc;
+
+    var typesHere = {};
+    TRIPS.forEach(function(t) {
+      if (t.stops.some(function(s) { return s.code === code; })) {
+        typesHere[t.type] = t.color;
+      }
+    });
+    var routesContainer = document.getElementById("station-routes");
+    routesContainer.innerHTML = "";
+    Object.keys(typesHere).forEach(function(typeName) {
+      var pill = document.createElement("span");
+      pill.className = "route-pill";
+      pill.style.background = typesHere[typeName];
+      pill.textContent = typeName;
+      routesContainer.appendChild(pill);
+    });
+
+    renderStationTimes(code);
+    document.getElementById("station-card").hidden = false;
+  }
+
+  function renderStationTimes(code) {
+    var dayTrips = TRIPS.filter(function(t) { return t.days.indexOf(selectedDay) !== -1; });
+    var arrivals = [];
+    dayTrips.forEach(function(t) {
+      t.stops.forEach(function(s, idx) {
+        if (s.code === code) {
+          var role = idx === 0 ? "起站發車" : (idx === t.stops.length - 1 ? "終點抵達" : "途經停靠");
+          arrivals.push({
+            tripId: t.id,
+            type: t.type,
+            color: t.color,
+            time: s.time,
+            role: role
+          });
+        }
+      });
+    });
+    arrivals.sort(function(a, b) { return a.time - b.time; });
+
+    var nextList = document.getElementById("station-next");
+    var allList = document.getElementById("station-all-list");
+    nextList.innerHTML = "";
+    allList.innerHTML = "";
+
+    var upcoming = arrivals.filter(function(a) { return a.time >= simTime - 30; }).slice(0, 3);
+    if (upcoming.length === 0) {
+      nextList.innerHTML = "<li><span>今日後續已無班次</span></li>";
+    } else {
+      upcoming.forEach(function(a) {
+        var li = document.createElement("li");
+        li.style.cursor = "pointer";
+        li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> · ' + a.role + '</span><strong>' + formatTimeHM(a.time) + '</strong>';
+        li.onclick = function() {
+          simTime = a.time - 15;
+          renderFrame();
+        };
+        nextList.appendChild(li);
+      });
+    }
+
+    if (arrivals.length === 0) {
+      allList.innerHTML = "<li><span>" + DAY_NAMES[selectedDay] + "無班次停靠此站</span></li>";
+    } else {
+      arrivals.forEach(function(a) {
+        var li = document.createElement("li");
+        if (a.time < simTime - 30) li.className = "passed";
+        li.style.cursor = "pointer";
+        li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> (' + a.type + ' · ' + a.role + ')</span><strong>' + formatTimeHM(a.time) + '</strong>';
+        li.onclick = function() {
+          simTime = a.time - 15;
+          renderFrame();
+        };
+        allList.appendChild(li);
+      });
+    }
+  }
+
+  // Event Listeners
   document.querySelectorAll(".weekdays button").forEach(function(btn) {
     btn.addEventListener("click", function() {
       document.querySelectorAll(".weekdays button").forEach(function(b) { b.setAttribute("aria-pressed", "false"); });
@@ -1577,10 +1800,16 @@
     renderFrame();
   });
 
+  document.getElementById("close-station").addEventListener("click", function() {
+    selectedStationCode = null;
+    document.getElementById("station-card").hidden = true;
+  });
+
   var dialog = document.getElementById("about");
   document.getElementById("info").addEventListener("click", function() { dialog.showModal(); });
   document.getElementById("close-info").addEventListener("click", function() { dialog.close(); });
 
+  // Main Animation Loop
   var lastTick = performance.now();
   function loop(now) {
     var dt = (now - lastTick) / 1000;
@@ -1593,7 +1822,6 @@
   }
 
   setTimeout(function() { map.invalidateSize(); }, 300);
-  fetchRealRoadGeometry();
   renderFrame();
   requestAnimationFrame(loop);
 </script>
