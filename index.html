@@ -970,18 +970,18 @@
       </div>
 
       <fieldset class="weekdays">
-        <button data-day="1" aria-pressed="true">一</button>
-        <button data-day="2" aria-pressed="false">二</button>
-        <button data-day="3" aria-pressed="false">三</button>
-        <button data-day="4" aria-pressed="false">四</button>
-        <button data-day="5" aria-pressed="false">五</button>
-        <button data-day="6" aria-pressed="false">六</button>
-        <button data-day="7" aria-pressed="false">日</button>
+        <button type="button" data-day="1" aria-pressed="false">一</button>
+        <button type="button" data-day="2" aria-pressed="false">二</button>
+        <button type="button" data-day="3" aria-pressed="false">三</button>
+        <button type="button" data-day="4" aria-pressed="false">四</button>
+        <button type="button" data-day="5" aria-pressed="false">五</button>
+        <button type="button" data-day="6" aria-pressed="false">六</button>
+        <button type="button" data-day="7" aria-pressed="false">日</button>
       </fieldset>
 
       <div class="playback">
-        <time id="clock">00:00:00</time>
-        <button id="play" class="play">
+        <time id="clock">--:--:--</time>
+        <button type="button" id="play" class="play">
           <svg id="play-icon" viewBox="0 0 20 20"><path d="M5 4h4v12H5zm6 0h4v12h-4z"></path></svg>
           <span id="play-label">暫停</span>
         </button>
@@ -991,8 +991,8 @@
           <option value="60">60×</option>
           <option value="300">300×</option>
         </select>
-        <button class="now-btn" id="sync-now">現在時間</button>
-        <button class="info" id="info" aria-label="查看模擬說明">?</button>
+        <button type="button" class="now-btn" id="sync-now">現在時間</button>
+        <button type="button" class="info" id="info" aria-label="查看模擬說明">?</button>
       </div>
     </div>
 
@@ -1017,12 +1017,12 @@
     <div class="map-top">
       <div class="network-status">
         <span class="status-dot" id="status-dot"></span>
-        <span id="day-label">星期一</span>
+        <span id="day-label">載入中</span>
         <span class="divider"></span>
         <strong id="active-count">0</strong><span>輛公車行駛中</span>
         <span id="dwell-count" class="dwell-count"></span>
       </div>
-      <button id="reset-view" class="reset-view">
+      <button type="button" id="reset-view" class="reset-view">
         <svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 10h6m-3-3v6"></path></svg>
         <span>全覽</span>
       </button>
@@ -1032,11 +1032,11 @@
       <span class="empty-icon">☾</span>
       <strong id="empty-title">這個時間，校區接駁公車暫時休息。</strong>
       <p id="empty-desc">目前沒有行駛中的模擬班次。</p>
-      <button id="jump-next">前往下一班發車</button>
+      <button type="button" id="jump-next">前往下一班發車</button>
     </div>
 
     <aside class="legend" id="legend" data-collapsed="false">
-      <button id="legend-toggle" class="legend-toggle">
+      <button type="button" id="legend-toggle" class="legend-toggle">
         <span class="legend-title">車種與上下車點對應<span id="legend-count">3 種車型</span></span>
         <span id="legend-action">收合</span>
       </button>
@@ -1064,12 +1064,12 @@
             </div>
           </div>
         </div>
-        <div class="trace-key"><span><i class="route-line"></i>中央路三段 · 中山路一段 · 濟慈路 · 介仁街</span></div>
+        <div class="trace-key"><span><i class="route-line"></i>中央路三段 · 濟慈路 · 建國路二段 · 介仁街</span></div>
         <p class="legend-note">點選地圖上的<strong>公車</strong>可聚焦路線；點選<strong>圓形上下車點</strong>可查看停靠該點的車次。</p>
       </div>
       <div id="trace-focus" hidden>
         <span id="trace-focus-text"></span>
-        <button id="clear-focus">取消</button>
+        <button type="button" id="clear-focus">取消</button>
       </div>
     </aside>
 
@@ -1079,7 +1079,7 @@
           <span class="eyebrow" id="station-campus-eyebrow">上下車點時刻</span>
           <h2 id="station-title">M1 校門口警衛室</h2>
         </div>
-        <button id="close-station" aria-label="關閉站點時刻">×</button>
+        <button type="button" id="close-station" aria-label="關閉站點時刻">×</button>
       </div>
       <p id="station-meta" class="station-meta"></p>
       <div id="station-routes" class="station-routes"></div>
@@ -1107,16 +1107,16 @@
       </div>
       <div class="filter-groups">
         <div class="filter-pills" id="type-filters">
-          <button class="filter-pill active" data-type="ALL">全部車種</button>
-          <button class="filter-pill" data-type="S">校車 (S)</button>
-          <button class="filter-pill" data-type="A">通識交通車 (A)</button>
-          <button class="filter-pill" data-type="T">夜間計程車 (T)</button>
+          <button type="button" class="filter-pill active" data-type="ALL">全部車種</button>
+          <button type="button" class="filter-pill" data-type="S">校車 (S)</button>
+          <button type="button" class="filter-pill" data-type="A">通識交通車 (A)</button>
+          <button type="button" class="filter-pill" data-type="T">夜間計程車 (T)</button>
         </div>
         <div class="filter-pills" id="station-filters">
-          <button class="filter-pill active" data-filter="ALL">全部校區</button>
-          <button class="filter-pill" data-filter="M">中央校區</button>
-          <button class="filter-pill" data-filter="J">介仁校區</button>
-          <button class="filter-pill" data-filter="G">建國校區</button>
+          <button type="button" class="filter-pill active" data-filter="ALL">全部校區</button>
+          <button type="button" class="filter-pill" data-filter="M">中央校區</button>
+          <button type="button" class="filter-pill" data-filter="J">介仁校區</button>
+          <button type="button" class="filter-pill" data-filter="G">建國校區</button>
         </div>
       </div>
     </div>
@@ -1152,7 +1152,7 @@
 <dialog id="about">
   <div class="dialog-heading">
     <span class="eyebrow">TCU SHUTTLE · 115-1 學期公車排程</span>
-    <button id="close-info" aria-label="關閉說明">×</button>
+    <button type="button" id="close-info" aria-label="關閉說明">×</button>
   </div>
   <h2>三種公車車種與上下車地點對應說明</h2>
   <p>每班車在每個校區僅停靠單一指定上下車地點，並沿真實街道轉彎進出：</p>
@@ -1166,7 +1166,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  // 1. 三校區邊界多邊形
+  // 1. 三校區邊界多邊形（貼齊真實校地圍牆範圍）
   var CAMPUSES = [
     {
       id: "M",
@@ -1184,10 +1184,10 @@
       name: "介仁校區",
       color: "#bc6b1f",
       polygon: [
-        [23.9998, 121.5717],
-        [24.0002, 121.5748],
-        [23.9976, 121.5750],
-        [23.9974, 121.5719]
+        [24.00055, 121.57015], // 西北角（濟慈路南側西北建築外緣）
+        [24.00145, 121.57340], // 東北角（濟慈路與介仁街口）
+        [23.99850, 121.57388], // 東南角（介仁街西側圍牆南端）
+        [23.99805, 121.57105]  // 西南角（人文社會學院完整校地南緣）
       ]
     },
     {
@@ -1195,15 +1195,17 @@
       name: "建國校區",
       color: "#00875a",
       polygon: [
-        [23.9978, 121.5622],
-        [23.9973, 121.5663],
-        [23.9955, 121.5659],
-        [23.9960, 121.5618]
+        [23.99722, 121.56032], // 西側濟慈路與建國路二段交會尖角
+        [23.99855, 121.56345], // 北側沿濟慈路
+        [23.99940, 121.56565], // 東北角
+        [23.99785, 121.56625], // 東側棒球場外緣
+        [23.99582, 121.56575], // 東南角（建國路二段北側）
+        [23.99603, 121.56508]  // 正門第一警衛室
       ]
     }
   ];
 
-  // 2. 7 個上下車站點（精準對齊道路與停車場位置）
+  // 2. 7 個上下車站點（精準對齊底圖介仁街校門與北側立心樓側門停車場）
   var STATIONS = {
     M1: {
       code: "M1",
@@ -1232,8 +1234,8 @@
       campusId: "J",
       color: "#bc6b1f",
       allowedTypes: ["S", "T"],
-      desc: "介仁街底大門合心樓警衛室前（校車回程、夜間計程車上下車）",
-      coords: [23.997525, 121.574015]
+      desc: "介仁街西側大門合心樓警衛室前（校車回程、夜間計程車上下車）",
+      coords: [23.998920, 121.573880]
     },
     J2: {
       code: "J2",
@@ -1242,8 +1244,8 @@
       campusId: "J",
       color: "#bc6b1f",
       allowedTypes: ["S", "A"],
-      desc: "介仁校區立心樓側門停車場（通識交通車、校車去程上下車）",
-      coords: [23.998550, 121.572850]
+      desc: "介仁校區北側立心樓側門停車場（通識交通車、校車去程上下車）",
+      coords: [24.000550, 121.572050]
     },
     G1: {
       code: "G1",
@@ -1253,7 +1255,7 @@
       color: "#b37400",
       allowedTypes: ["T"],
       desc: "建國路二段北側第一警衛室大門旁（僅夜間計程車 2110T 上下車）",
-      coords: [23.995760, 121.564420]
+      coords: [23.996030, 121.565080]
     },
     G2: {
       code: "G2",
@@ -1263,7 +1265,7 @@
       color: "#00875a",
       allowedTypes: ["S", "A"],
       desc: "建國校區正門內林蔭大道候車區（通識交通車、0710S 校車上下車）",
-      coords: [23.996280, 121.564180]
+      coords: [23.996480, 121.564950]
     },
     G3: {
       code: "G3",
@@ -1272,12 +1274,12 @@
       campusId: "G",
       color: "#104a8e",
       allowedTypes: ["S"],
-      desc: "建國校區智慧樓穿堂前車道（僅 0820S、1510S 校車上下車）",
-      coords: [23.996860, 121.563840]
+      desc: "建國校區智慧樓穿堂前車道（圖書館西側教學區，僅 0820S、1510S 校車上下車）",
+      coords: [23.997080, 121.563720]
     }
   };
 
-  // 3. 貼齊底圖白色馬路中心線的外部主幹道
+  // 3. 貼齊底圖白色／黃色馬路中心線的外部主幹道（維持原本行程路線）
   var TRUNK_M_TO_J_JUNCTION = [
     [23.993055, 121.591255],
     [23.994750, 121.592830],
@@ -1298,11 +1300,12 @@
     [24.003380, 121.577120],
     [24.002970, 121.575910],
     [24.002550, 121.574680],
-    [24.001915, 121.573105]
+    [24.001915, 121.573350]  // 濟慈路與介仁街口
   ];
 
+  // 介仁街口 → 沿濟慈路往西至建國路二段 T 字路口 → 左轉建國路二段往東南直達建國校區正門口
   var TRUNK_J_JUNCTION_TO_G_GATE = [
-    [24.001915, 121.573105],
+    [24.001915, 121.573350], // 濟慈路與介仁街口
     [24.001380, 121.571820],
     [24.000850, 121.570550],
     [24.000360, 121.569250],
@@ -1310,7 +1313,14 @@
     [23.999510, 121.566650],
     [23.999110, 121.565380],
     [23.998740, 121.564220],
-    [23.998240, 121.562720]
+    [23.998240, 121.562720],
+    [23.997650, 121.561250], // 沿濟慈路繼續往西
+    [23.997220, 121.560320], // 濟慈路與建國路二段 T 字路口
+    [23.996980, 121.560850], // 轉入建國路二段往東南
+    [23.996720, 121.561850],
+    [23.996460, 121.562950],
+    [23.996220, 121.564050],
+    [23.996030, 121.565080]  // 建國校區正門（G1 第一警衛室前）
   ];
 
   var snappedTrunkCache = {
@@ -1320,6 +1330,7 @@
     "G_J": TRUNK_J_JUNCTION_TO_G_GATE.slice().reverse()
   };
 
+  // 校內車道轉彎路徑（沿介仁街與校區北側車道行駛，不穿越建築物）
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
@@ -1327,7 +1338,8 @@
       if (code === "M2") {
         var ptsM2 = [
           [23.993055, 121.591255],
-          [23.993660, 121.590440],
+          [23.993420, 121.590780],
+          [23.993860, 121.590210],
           [23.994280, 121.589620]
         ];
         return isExit ? ptsM2.slice().reverse() : ptsM2;
@@ -1335,45 +1347,43 @@
     }
     if (campus === "J") {
       if (code === "J1") {
+        // 由濟慈路與介仁街口轉入介仁街，沿介仁街馬路往南直達合心樓警衛室前
         var ptsJ1 = [
-          [24.001915, 121.573105],
-          [24.000980, 121.573480],
-          [24.000050, 121.573820],
-          [23.998820, 121.573950],
-          [23.997525, 121.574015]
+          [24.001915, 121.573350],
+          [24.001150, 121.573650],
+          [24.000150, 121.573880],
+          [23.998920, 121.573880]
         ];
         return isExit ? ptsJ1.slice().reverse() : ptsJ1;
       }
       if (code === "J2") {
+        // 由濟慈路與介仁街口轉入介仁街，再沿校區北側車道進入立心樓側門停車場
         var ptsJ2 = [
-          [24.001915, 121.573105],
-          [24.000980, 121.573480],
-          [24.000050, 121.573820],
-          [23.998820, 121.573950],
-          [23.998680, 121.573400],
-          [23.998550, 121.572850]
+          [24.001915, 121.573350],
+          [24.001250, 121.573550],
+          [24.000850, 121.572820],
+          [24.000550, 121.572050]
         ];
         return isExit ? ptsJ2.slice().reverse() : ptsJ2;
       }
     }
     if (campus === "G") {
-      var gateNorth = [23.998240, 121.562720];
-      var roadPt1   = [23.997760, 121.562920];
-      var roadPt2   = [23.997620, 121.564880];
-      var roadPt3   = [23.997100, 121.565100];
-      var roadPt4   = [23.996680, 121.564000];
+      var gateSouth  = [23.996030, 121.565080]; // 建國路二段正門（G1 第一警衛室）
+      var avenueMid  = [23.996480, 121.564950]; // 校門林蔭大道（G2）
+      var avenueTop  = [23.996680, 121.564900]; // 林蔭大道北端路口
+      var westLane1  = [23.996860, 121.564220]; // 沿建築前東西向白色車道往西
+      var smartHall  = [23.997080, 121.563720]; // 智慧樓穿堂前車道（G3）
 
-      if (code === "G3") {
-        var ptsG3 = [gateNorth, roadPt1, roadPt2, roadPt3, roadPt4, [23.996860, 121.563840]];
-        return isExit ? ptsG3.slice().reverse() : ptsG3;
+      if (code === "G1") {
+        return [gateSouth];
       }
       if (code === "G2") {
-        var ptsG2 = [gateNorth, roadPt1, roadPt2, roadPt3, roadPt4, [23.996280, 121.564180]];
+        var ptsG2 = [gateSouth, avenueMid];
         return isExit ? ptsG2.slice().reverse() : ptsG2;
       }
-      if (code === "G1") {
-        var ptsG1 = [gateNorth, roadPt1, roadPt2, roadPt3, roadPt4, [23.995760, 121.564420]];
-        return isExit ? ptsG1.slice().reverse() : ptsG1;
+      if (code === "G3") {
+        var ptsG3 = [gateSouth, avenueMid, avenueTop, westLane1, smartHall];
+        return isExit ? ptsG3.slice().reverse() : ptsG3;
       }
     }
     return [STATIONS[code].coords];
@@ -1516,45 +1526,36 @@
   var busMarkers = {};
   var activePolylines = [];
 
-  // 強制鎖定台灣時區 (Asia/Taipei, UTC+8) 取得目前星期與精確秒數
+  // 以純數學 UTC+8 偏移計算台灣標準時間
   function getTaiwanNow() {
-    var now = new Date();
-    try {
-      var parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Taipei",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).formatToParts(now);
+    var utcMs = Date.now();
+    var twDate = new Date(utcMs + 8 * 3600 * 1000);
+    var utcDay = twDate.getUTCDay();
+    var day = utcDay === 0 ? 7 : utcDay;
+    var seconds =
+      twDate.getUTCHours() * 3600 +
+      twDate.getUTCMinutes() * 60 +
+      twDate.getUTCSeconds() +
+      twDate.getUTCMilliseconds() / 1000;
 
-      var map = {};
-      parts.forEach(function(p) { map[p.type] = p.value; });
-
-      var dayMap = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
-      var day = dayMap[map.weekday] || (now.getDay() === 0 ? 7 : now.getDay());
-      var hour = parseInt(map.hour, 10) % 24;
-      var minute = parseInt(map.minute, 10);
-      var second = parseInt(map.second, 10);
-      var ms = now.getMilliseconds() / 1000;
-
-      return {
-        day: day,
-        seconds: hour * 3600 + minute * 60 + second + ms
-      };
-    } catch (e) {
-      return {
-        day: now.getDay() === 0 ? 7 : now.getDay(),
-        seconds: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000
-      };
-    }
+    return {
+      day: day,
+      seconds: seconds
+    };
   }
 
   function syncWeekdayUI(day) {
     document.querySelectorAll(".weekdays button").forEach(function(b) {
       b.setAttribute("aria-pressed", parseInt(b.dataset.day, 10) === day ? "true" : "false");
     });
+  }
+
+  function setPlayState(playing) {
+    isPlaying = playing;
+    document.getElementById("play-label").textContent = isPlaying ? "暫停" : "播放";
+    document.getElementById("play-icon").innerHTML = isPlaying
+      ? '<path d="M5 4h4v12H5zm6 0h4v12h-4z"></path>'
+      : '<path d="M6 4l10 6-10 6z"></path>';
   }
 
   function syncToNow(resetSpeed) {
@@ -1567,6 +1568,7 @@
     if (resetSpeed) {
       speed = 1;
       document.getElementById("speed").value = "1";
+      setPlayState(true);
     }
   }
 
@@ -1718,7 +1720,7 @@
         return '<div class="guide-stop-item">' +
           '<div class="guide-stop-top">' +
             '<span class="guide-stop-name">' + st.code + ' ' + st.name + '</span>' +
-            '<button class="guide-locate-btn" data-station="' + st.code + '">定位停車格</button>' +
+            '<button type="button" class="guide-locate-btn" data-station="' + st.code + '">定位停車格</button>' +
           '</div>' +
           '<div class="guide-stop-desc">' + st.desc + '</div>' +
           '<div class="guide-trip-tags"><span style="font-size:0.72rem;color:var(--muted);margin-right:2px;">停靠車次：</span>' + tagsHtml + '</div>' +
@@ -2096,11 +2098,8 @@
   });
 
   document.getElementById("play").addEventListener("click", function() {
-    isPlaying = !isPlaying;
-    document.getElementById("play-label").textContent = isPlaying ? "暫停" : "播放";
-    document.getElementById("play-icon").innerHTML = isPlaying
-      ? '<path d="M5 4h4v12H5zm6 0h4v12h-4z"></path>'
-      : '<path d="M6 4l10 6-10 6z"></path>';
+    setPlayState(!isPlaying);
+    lastTick = performance.now();
   });
 
   document.getElementById("speed").addEventListener("change", function(e) {
@@ -2166,7 +2165,7 @@
   // Main Animation Loop
   var lastTick = performance.now();
   function loop(now) {
-    var dt = (now - lastTick) / 1000;
+    var dt = Math.min((now - lastTick) / 1000, 1);
     lastTick = now;
     if (isPlaying) {
       if (isRealtimeMode && speed === 1) {
@@ -2190,13 +2189,22 @@
     requestAnimationFrame(loop);
   }
 
-  setTimeout(function() { map.invalidateSize(); }, 300);
-  syncToNow(true);
-  renderStopsGuide();
-  renderFrame();
+  function initApp() {
+    syncToNow(true);
+    renderStopsGuide();
+    renderFrame();
+    setTimeout(function() { map.invalidateSize(); }, 250);
+  }
+
+  window.addEventListener("pageshow", function() {
+    if (isRealtimeMode) {
+      syncToNow(true);
+      renderFrame();
+    }
+  });
+
+  initApp();
   requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-
-
