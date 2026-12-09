@@ -980,15 +980,15 @@
       </fieldset>
 
       <div class="playback">
-        <time id="clock">09:54:00</time>
+        <time id="clock">00:00:00</time>
         <button id="play" class="play">
           <svg id="play-icon" viewBox="0 0 20 20"><path d="M5 4h4v12H5zm6 0h4v12h-4z"></path></svg>
           <span id="play-label">暫停</span>
         </button>
-        <select id="speed" aria-label="播放倍速">
-          <option value="1">1×</option>
+        <select id="speed" aria-label="播放倍速" autocomplete="off">
+          <option value="1" selected>1×</option>
           <option value="30">30×</option>
-          <option value="60" selected>60×</option>
+          <option value="60">60×</option>
           <option value="300">300×</option>
         </select>
         <button class="now-btn" id="sync-now">現在時間</button>
@@ -997,7 +997,7 @@
     </div>
 
     <div class="timeline">
-      <input type="range" id="timeline" min="0" max="86400" step="1" value="35640">
+      <input type="range" id="timeline" min="0" max="86400" step="1" value="0" autocomplete="off">
       <div class="ticks">
         <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
       </div>
@@ -1279,18 +1279,18 @@
 
   // 3. 貼齊底圖白色馬路中心線的外部主幹道
   var TRUNK_M_TO_J_JUNCTION = [
-    [23.993055, 121.591255], // 中央路三段校門前路口
+    [23.993055, 121.591255],
     [23.994750, 121.592830],
-    [23.996363, 121.594346], // 中央路三段 / 中山路一段路口
-    [23.997620, 121.593370], // 中山路一段往北
+    [23.996363, 121.594346],
+    [23.997620, 121.593370],
     [23.998880, 121.592360],
     [24.000180, 121.591220],
     [24.001560, 121.589910],
     [24.003150, 121.588810],
     [24.004710, 121.587780],
     [24.005820, 121.587020],
-    [24.006735, 121.586365], // 中山路一段 / 濟慈路轉角中心
-    [24.006260, 121.584780], // 濟慈路往西
+    [24.006735, 121.586365],
+    [24.006260, 121.584780],
     [24.005720, 121.583050],
     [24.004960, 121.581520],
     [24.004180, 121.579960],
@@ -1298,19 +1298,19 @@
     [24.003380, 121.577120],
     [24.002970, 121.575910],
     [24.002550, 121.574680],
-    [24.001915, 121.573105]  // 濟慈路 / 介仁街口
+    [24.001915, 121.573105]
   ];
 
   var TRUNK_J_JUNCTION_TO_G_GATE = [
-    [24.001915, 121.573105], // 濟慈路 / 介仁街口
-    [24.001380, 121.571820], // 沿濟慈路彎道中心線往西
+    [24.001915, 121.573105],
+    [24.001380, 121.571820],
     [24.000850, 121.570550],
     [24.000360, 121.569250],
     [23.999920, 121.567950],
     [23.999510, 121.566650],
     [23.999110, 121.565380],
     [23.998740, 121.564220],
-    [23.998240, 121.562720]  // 沿濟慈路至建國校區北側車道路口
+    [23.998240, 121.562720]
   ];
 
   var snappedTrunkCache = {
@@ -1320,13 +1320,11 @@
     "G_J": TRUNK_J_JUNCTION_TO_G_GATE.slice().reverse()
   };
 
-  // 嚴格沿著底圖白色道路中心線轉彎進出各站，絕不斜切穿越建築物
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
       if (code === "M1") return [[23.993055, 121.591255]];
       if (code === "M2") {
-        // 中央路三段校門入口垂直轉入校內和敬樓車道
         var ptsM2 = [
           [23.993055, 121.591255],
           [23.993660, 121.590440],
@@ -1336,37 +1334,34 @@
       }
     }
     if (campus === "J") {
-      // J1：沿介仁街白線直行到底至合心樓警衛室
       if (code === "J1") {
         var ptsJ1 = [
-          [24.001915, 121.573105], // 濟慈路 / 介仁街口
-          [24.000980, 121.573480], // 介仁街中心線
+          [24.001915, 121.573105],
+          [24.000980, 121.573480],
           [24.000050, 121.573820],
           [23.998820, 121.573950],
-          [23.997525, 121.574015]  // J1 合心樓警衛室
+          [23.997525, 121.574015]
         ];
         return isExit ? ptsJ1.slice().reverse() : ptsJ1;
       }
-      // J2：先沿介仁街白線往南開到側門巷口，再左轉沿建築間道路進入立心樓側門停車場（絕不切穿人文社會學院）
       if (code === "J2") {
         var ptsJ2 = [
-          [24.001915, 121.573105], // 濟慈路 / 介仁街口
-          [24.000980, 121.573480], // 沿介仁街白線往南
+          [24.001915, 121.573105],
+          [24.000980, 121.573480],
           [24.000050, 121.573820],
-          [23.998820, 121.573950], // 介仁街與立心樓側門通道交叉口
-          [23.998680, 121.573400], // 沿側門通道往西
-          [23.998550, 121.572850]  // J2 立心樓側門停車場
+          [23.998820, 121.573950],
+          [23.998680, 121.573400],
+          [23.998550, 121.572850]
         ];
         return isExit ? ptsJ2.slice().reverse() : ptsJ2;
       }
     }
     if (campus === "G") {
-      // 沿濟慈路北側入口轉入建國校區白色環校車道，貼齊路緣行駛，避開建物
-      var gateNorth = [23.998240, 121.562720]; // 濟慈路與建國校區北側入口白線交叉點
-      var roadPt1   = [23.997760, 121.562920]; // 沿北側入口白線進來
-      var roadPt2   = [23.997620, 121.564880]; // 沿建物北側白色車道往東
-      var roadPt3   = [23.997100, 121.565100]; // 沿建物東側白色車道往南
-      var roadPt4   = [23.996680, 121.564000]; // 轉入中央林蔭大道車道
+      var gateNorth = [23.998240, 121.562720];
+      var roadPt1   = [23.997760, 121.562920];
+      var roadPt2   = [23.997620, 121.564880];
+      var roadPt3   = [23.997100, 121.565100];
+      var roadPt4   = [23.996680, 121.564000];
 
       if (code === "G3") {
         var ptsG3 = [gateNorth, roadPt1, roadPt2, roadPt3, roadPt4, [23.996860, 121.563840]];
@@ -1510,15 +1505,70 @@
   var INITIAL_ZOOM = 15;
 
   var selectedDay = 1;
-  var simTime = 9 * 3600 + 54 * 60;
+  var simTime = 0;
   var isPlaying = true;
-  var speed = 60;
+  var isRealtimeMode = true;
+  var speed = 1;
   var focusedTripId = null;
   var selectedStationCode = null;
   var campusFilter = "ALL";
   var typeFilter = "ALL";
   var busMarkers = {};
   var activePolylines = [];
+
+  // 強制鎖定台灣時區 (Asia/Taipei, UTC+8) 取得目前星期與精確秒數
+  function getTaiwanNow() {
+    var now = new Date();
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Taipei",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      var map = {};
+      parts.forEach(function(p) { map[p.type] = p.value; });
+
+      var dayMap = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+      var day = dayMap[map.weekday] || (now.getDay() === 0 ? 7 : now.getDay());
+      var hour = parseInt(map.hour, 10) % 24;
+      var minute = parseInt(map.minute, 10);
+      var second = parseInt(map.second, 10);
+      var ms = now.getMilliseconds() / 1000;
+
+      return {
+        day: day,
+        seconds: hour * 3600 + minute * 60 + second + ms
+      };
+    } catch (e) {
+      return {
+        day: now.getDay() === 0 ? 7 : now.getDay(),
+        seconds: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000
+      };
+    }
+  }
+
+  function syncWeekdayUI(day) {
+    document.querySelectorAll(".weekdays button").forEach(function(b) {
+      b.setAttribute("aria-pressed", parseInt(b.dataset.day, 10) === day ? "true" : "false");
+    });
+  }
+
+  function syncToNow(resetSpeed) {
+    var tw = getTaiwanNow();
+    selectedDay = tw.day;
+    simTime = tw.seconds;
+    isRealtimeMode = true;
+    syncWeekdayUI(selectedDay);
+
+    if (resetSpeed) {
+      speed = 1;
+      document.getElementById("speed").value = "1";
+    }
+  }
 
   // Initialize Map with NLSC Tile Layer
   var map = L.map("map", { zoomControl: true }).setView(INITIAL_CENTER, INITIAL_ZOOM);
@@ -1694,11 +1744,10 @@
         var tripId = tag.dataset.trip;
         var t = TRIPS.find(function(x) { return x.id === tripId; });
         if (!t) return;
+        isRealtimeMode = false;
         if (t.days.indexOf(selectedDay) === -1) {
           selectedDay = t.days[0];
-          document.querySelectorAll(".weekdays button").forEach(function(b) {
-            b.setAttribute("aria-pressed", parseInt(b.dataset.day, 10) === selectedDay ? "true" : "false");
-          });
+          syncWeekdayUI(selectedDay);
         }
         simTime = t.stops[0].time - 10;
         focusedTripId = t.id;
@@ -1755,11 +1804,10 @@
         '<td><strong class="time-mono">' + formatTimeHM(lastStop.time) + '</strong><span class="stop-sub">' + lastStop.code + ' ' + STATIONS[lastStop.code].name + '</span></td>';
 
       tr.onclick = function() {
+        isRealtimeMode = false;
         if (!runsToday) {
           selectedDay = t.days[0];
-          document.querySelectorAll(".weekdays button").forEach(function(b) {
-            b.setAttribute("aria-pressed", parseInt(b.dataset.day, 10) === selectedDay ? "true" : "false");
-          });
+          syncWeekdayUI(selectedDay);
         }
         simTime = firstStop.time - 10;
         focusedTripId = t.id;
@@ -1989,6 +2037,7 @@
         li.style.cursor = "pointer";
         li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> (' + a.type + ') · ' + a.role + '</span><strong>' + formatTimeHM(a.time) + '</strong>';
         li.onclick = function() {
+          isRealtimeMode = false;
           simTime = a.time - 15;
           renderFrame();
         };
@@ -2005,6 +2054,7 @@
         li.style.cursor = "pointer";
         li.innerHTML = '<span><strong class="trip-badge" style="color:' + a.color + '">' + a.tripId + '</strong> · ' + a.type + ' (' + a.role + ')</span><strong>' + formatTimeHM(a.time) + '</strong>';
         li.onclick = function() {
+          isRealtimeMode = false;
           simTime = a.time - 15;
           renderFrame();
         };
@@ -2016,9 +2066,9 @@
   // Event Listeners
   document.querySelectorAll(".weekdays button").forEach(function(btn) {
     btn.addEventListener("click", function() {
-      document.querySelectorAll(".weekdays button").forEach(function(b) { b.setAttribute("aria-pressed", "false"); });
-      btn.setAttribute("aria-pressed", "true");
+      isRealtimeMode = false;
       selectedDay = parseInt(btn.dataset.day, 10);
+      syncWeekdayUI(selectedDay);
       focusedTripId = null;
       updateFocusUI();
       renderFrame();
@@ -2055,30 +2105,27 @@
 
   document.getElementById("speed").addEventListener("change", function(e) {
     speed = parseInt(e.target.value, 10);
+    if (speed !== 1) isRealtimeMode = false;
   });
 
   document.getElementById("timeline").addEventListener("input", function(e) {
+    isRealtimeMode = false;
     simTime = parseInt(e.target.value, 10);
     renderFrame();
   });
 
   document.getElementById("sync-now").addEventListener("click", function() {
-    var now = new Date();
-    var day = now.getDay() === 0 ? 7 : now.getDay();
-    selectedDay = day;
-    document.querySelectorAll(".weekdays button").forEach(function(b) {
-      b.setAttribute("aria-pressed", parseInt(b.dataset.day, 10) === day ? "true" : "false");
-    });
-    simTime = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    syncToNow(true);
+    focusedTripId = null;
+    updateFocusUI();
     renderFrame();
   });
 
   document.getElementById("jump-next").addEventListener("click", function() {
+    isRealtimeMode = false;
     if (selectedDay === 6 || selectedDay === 7) {
       selectedDay = 1;
-      document.querySelectorAll(".weekdays button").forEach(function(b) {
-        b.setAttribute("aria-pressed", b.dataset.day === "1" ? "true" : "false");
-      });
+      syncWeekdayUI(selectedDay);
       simTime = 7 * 3600 + 39 * 60 + 30;
       renderFrame();
       return;
@@ -2122,16 +2169,34 @@
     var dt = (now - lastTick) / 1000;
     lastTick = now;
     if (isPlaying) {
-      simTime = (simTime + dt * speed) % 86400;
+      if (isRealtimeMode && speed === 1) {
+        var tw = getTaiwanNow();
+        simTime = tw.seconds;
+        if (selectedDay !== tw.day) {
+          selectedDay = tw.day;
+          syncWeekdayUI(selectedDay);
+        }
+      } else {
+        simTime += dt * speed;
+        if (simTime >= 86400) {
+          var passedDays = Math.floor(simTime / 86400);
+          simTime = simTime % 86400;
+          selectedDay = ((selectedDay - 1 + passedDays) % 7) + 1;
+          syncWeekdayUI(selectedDay);
+        }
+      }
       renderFrame();
     }
     requestAnimationFrame(loop);
   }
 
   setTimeout(function() { map.invalidateSize(); }, 300);
+  syncToNow(true);
   renderStopsGuide();
   renderFrame();
   requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
+
