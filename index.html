@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -1209,7 +1208,7 @@
     }
   ];
 
-  // 2. 7 個上下車站點（精準對齊底圖介仁街校門與北側立心樓側門停車場）
+  // 2. 7 個上下車站點
   var STATIONS = {
     M1: {
       code: "M1",
@@ -1219,7 +1218,7 @@
       color: "#104a8e",
       allowedTypes: ["S", "T"],
       desc: "中央路三段校門口警衛室旁候車亭（校車回程、夜間計程車上下車）",
-      coords: [23.993380, 121.590920]
+      coords: [23.992634, 121.590693]
     },
     M2: {
       code: "M2",
@@ -1229,7 +1228,7 @@
       color: "#104a8e",
       allowedTypes: ["S", "A"],
       desc: "中央校區內和敬樓東南側廣場車道（通識交通車、校車去程上下車）",
-      coords: [23.993780, 121.590480]
+      coords: [23.992673, 121.590232]
     },
     J1: {
       code: "J1",
@@ -1239,7 +1238,7 @@
       color: "#bc6b1f",
       allowedTypes: ["S", "T"],
       desc: "介仁街西側大門圓環北側、合心樓警衛室前（校車回程、夜間計程車上下車）",
-      coords: [23.999920, 121.573550]
+      coords: [23.999608, 121.573618]
     },
     J2: {
       code: "J2",
@@ -1249,7 +1248,7 @@
       color: "#bc6b1f",
       allowedTypes: ["S", "A"],
       desc: "介仁校區東北側立心樓（教學區）北側停車場（通識交通車、校車去程上下車）",
-      coords: [24.001080, 121.572920]
+      coords: [24.000845, 121.573036]
     },
     G1: {
       code: "G1",
@@ -1259,7 +1258,7 @@
       color: "#b37400",
       allowedTypes: ["T"],
       desc: "建國路二段北側第一警衛室大門旁（僅夜間計程車 2110T 上下車）",
-      coords: [23.996030, 121.565080]
+      coords: [23.996309, 121.564901]
     },
     G2: {
       code: "G2",
@@ -1278,12 +1277,12 @@
       campusId: "G",
       color: "#104a8e",
       allowedTypes: ["S"],
-      desc: "建國校區智慧樓穿堂前車道（圖書館西側教學區，僅 0820S、1510S 校車上下車）",
-      coords: [23.997080, 121.563720]
+      desc: "建國校區智慧樓穿堂（圖書館東側教學區，僅 0820S、1510S 校車上下車）",
+      coords: [23.997331, 121.565024]
     }
   };
 
-  // 3. 貼齊底圖白色／黃色馬路中心線的外部主幹道（維持原本行程路線）
+  // 3. 貼齊底圖白色／黃色馬路中心線的外部主幹道
   var TRUNK_M_TO_J_JUNCTION = [
     [23.993055, 121.591255],
     [23.994750, 121.592830],
@@ -1334,13 +1333,13 @@
     "G_J": TRUNK_J_JUNCTION_TO_G_GATE.slice().reverse()
   };
 
-  // 校內車道轉彎路徑（沿介仁街與校區北側車道行駛，不穿越建築物）
+  // 校內車道轉彎路徑
   function getCampusEntryExit(code, isExit) {
     var campus = code.charAt(0);
     if (campus === "M") {
       var gateM = [23.993055, 121.591255]; // 中央路三段校門轉彎口
-      var m1Pos = [23.993380, 121.590920]; // M1 校門口警衛室
-      var m2Pos = [23.993780, 121.590480]; // M2 和敬樓前
+      var m1Pos = STATIONS.M1.coords;      // M1 校門口警衛室
+      var m2Pos = STATIONS.M2.coords;      // M2 和敬樓前
       if (code === "M1") {
         var ptsM1 = [gateM, m1Pos];
         return isExit ? ptsM1.slice().reverse() : ptsM1;
@@ -1357,7 +1356,7 @@
           [24.001915, 121.573350],
           [24.001150, 121.573550],
           [24.000450, 121.573650],
-          [23.999920, 121.573550]
+          STATIONS.J1.coords
         ];
         return isExit ? ptsJ1.slice().reverse() : ptsJ1;
       }
@@ -1366,17 +1365,15 @@
         var ptsJ2 = [
           [24.001915, 121.573350],
           [24.001520, 121.573220],
-          [24.001080, 121.572920]
+          STATIONS.J2.coords
         ];
         return isExit ? ptsJ2.slice().reverse() : ptsJ2;
       }
     }
     if (campus === "G") {
-      var gateSouth  = [23.996030, 121.565080]; // 建國路二段正門（G1 第一警衛室）
+      var gateSouth  = STATIONS.G1.coords;      // 建國路二段正門（G1 第一警衛室）
       var avenueMid  = [23.996480, 121.564950]; // 校門林蔭大道（G2）
-      var avenueTop  = [23.996680, 121.564900]; // 林蔭大道北端路口
-      var westLane1  = [23.996860, 121.564220]; // 沿建築前東西向白色車道往西
-      var smartHall  = [23.997080, 121.563720]; // 智慧樓穿堂前車道（G3）
+      var smartHall  = STATIONS.G3.coords;      // 智慧樓穿堂（G3）
 
       if (code === "G1") {
         return [gateSouth];
@@ -1386,7 +1383,7 @@
         return isExit ? ptsG2.slice().reverse() : ptsG2;
       }
       if (code === "G3") {
-        var ptsG3 = [gateSouth, avenueMid, avenueTop, westLane1, smartHall];
+        var ptsG3 = [gateSouth, avenueMid, smartHall];
         return isExit ? ptsG3.slice().reverse() : ptsG3;
       }
     }
